@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sai Kiran — software that runs without a pilot</title>
+  <meta name="description" content="Sai Kiran builds autonomous systems: a drone-racing autopilot, a job scanner across 2,500 companies, and multi-tenant apps on top.">
+  <meta property="og:title" content="Sai Kiran">
+  <meta property="og:description" content="Drone autopilots, data pipelines that run themselves, and the multi-tenant apps on top of them.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#2F4F7F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="hero" id="top">
+    <div class="horizon" aria-hidden="true">
+      <div class="world"></div>
+      <div class="scope">
+        <div class="ladder">
+          <span class="rung rung--long" style="--d:20"><i>20</i><i>20</i></span>
+          <span class="rung" style="--d:15"></span>
+          <span class="rung rung--long" style="--d:10"><i>10</i><i>10</i></span>
+          <span class="rung" style="--d:5"></span>
+          <span class="rung" style="--d:-5"></span>
+          <span class="rung rung--long" style="--d:-10"><i>10</i><i>10</i></span>
+          <span class="rung" style="--d:-15"></span>
+          <span class="rung rung--long" style="--d:-20"><i>20</i><i>20</i></span>
+        </div>
+      </div>
+      <svg class="bank" viewBox="-200 -200 400 400">
+        <g class="bank__ticks" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="0" y1="-170" x2="0" y2="-196" />
+          <line x1="0" y1="-170" x2="0" y2="-184" transform="rotate(10)" />
+          <line x1="0" y1="-170" x2="0" y2="-184" transform="rotate(-10)" />
+          <line x1="0" y1="-170" x2="0" y2="-184" transform="rotate(20)" />
+          <line x1="0" y1="-170" x2="0" y2="-184" transform="rotate(-20)" />
+          <line x1="0" y1="-170" x2="0" y2="-192" transform="rotate(30)" />
+          <line x1="0" y1="-170" x2="0" y2="-192" transform="rotate(-30)" />
+          <line x1="0" y1="-170" x2="0" y2="-184" transform="rotate(45)" />
+          <line x1="0" y1="-170" x2="0" y2="-184" transform="rotate(-45)" />
+          <line x1="0" y1="-170" x2="0" y2="-192" transform="rotate(60)" />
+          <line x1="0" y1="-170" x2="0" y2="-192" transform="rotate(-60)" />
+        </g>
+        <path d="M -147.2 -85 A 170 170 0 0 1 147.2 -85" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" />
+      </svg>
+      <svg class="aircraft" viewBox="-200 -200 400 400">
+        <path class="aircraft__index" d="M 0 -166 L -9 -150 L 9 -150 Z" />
+        <g class="aircraft__wings">
+          <path d="M -150 0 H -52 V 18" />
+          <path d="M 150 0 H 52 V 18" />
+          <rect x="-6" y="-6" width="12" height="12" />
+        </g>
+      </svg>
+    </div>
+
+    <nav class="topbar" aria-label="Primary">
+      <a class="topbar__home" href="#top">Sai Kiran</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://github.com/Saikiran-linux">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__copy">
+      <h1>Sai Kiran</h1>
+      <p class="lede">I build software that runs without a pilot: an autopilot that races a drone through gates on camera and IMU alone, a scanner that reads 2,500 company job boards twice a day, and the multi-tenant apps that sit on top.</p>
+    </div>
+
+    <div class="instrument">
+      <p class="readout" aria-hidden="true">
+        <span>roll <b data-roll>0.0°</b></span>
+        <span>pitch <b data-pitch>0.0°</b></span>
+      </p>
+      <p class="hint"><span class="hint__pointer">Move your pointer to fly the horizon. </span>The AI-GP autopilot estimates this same attitude from raw IMU readings with a complementary filter.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Selected work</h2>
+
+        <article class="project">
+          <div class="project__head">
+            <h3>AI-GP autopilot</h3>
+            <ul class="meta">
+              <li>2026</li>
+              <li>Python</li>
+              <li>Private repository</li>
+            </ul>
+          </div>
+          <div class="project__body">
+            <p>Flight software for the AI Grand Prix Virtual Qualifier: fly a racing drone from the start gate to the finish inside eight minutes with zero human input. The simulator exposes no usable attitude telemetry and no stabilization on the control channel that works, so the autopilot carries its own flight controller, written from scratch and brought up in stages from a single-motor test to full gate chasing.</p>
+            <ol class="signal" aria-label="Signal path, from sensors to motors">
+              <li><span>FPV camera + IMU</span></li>
+              <li><span>Red-gate detector</span></li>
+              <li><span>Complementary-filter attitude</span></li>
+              <li><span>PD stabilizer</span></li>
+              <li><span>Motor mixer</span></li>
+              <li><span>Raw MAVLink actuators</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project__head">
+            <h3>fyj scanner</h3>
+            <ul class="meta">
+              <li>2026</li>
+              <li>JavaScript, Postgres</li>
+              <li>205 commits</li>
+            </ul>
+          </div>
+          <div class="project__body">
+            <p>A scanner that reads the public Greenhouse, Ashby, Lever and SmartRecruiters APIs across about 2,500 companies, tracks every job from new to closed, and records the health of each source. When a provider's rolling block rate passes 5%, an adaptive rate limiter halves concurrency and doubles the gap between requests, holding the line on under 1% blocked and at least 50,000 live jobs.</p>
+            <ol class="signal" aria-label="Signal path, from schedule to dashboard">
+              <li><span>GitHub Actions, twice a day</span></li>
+              <li><span>~2,500 companies</span></li>
+              <li><span>4 ATS APIs, 20 at a time</span></li>
+              <li><span>Adaptive rate limiter</span></li>
+              <li><span>Upsert, close vanished jobs</span></li>
+              <li><span>Supabase health views</span></li>
+            </ol>
+            <p class="links">
+              <a href="https://fyj-scanner.vercel.app">Open the live app</a>
+              <a href="https://github.com/Saikiran-linux/fyj_scanner">Read the source</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project__head">
+            <h3>fyj ops console</h3>
+            <ul class="meta">
+              <li>2026</li>
+              <li>TypeScript, Cloudflare</li>
+              <li>90 commits</li>
+            </ul>
+          </div>
+          <div class="project__body">
+            <p>A multi-tenant dashboard for staffing firms. Operators manage job-seeker clients, and each client's profile runs a campaign that keeps matching against the scanner's job index. Tenant isolation lives in Postgres row-level security rather than app code: every scoped query runs inside a transaction that tells the policies which org, role and person is asking.</p>
+            <ol class="signal" aria-label="Signal path, from sign-in to client portal">
+              <li><span>Better Auth session</span></li>
+              <li><span>Worker resolves the tenant</span></li>
+              <li><span>withTenant() sets RLS context</span></li>
+              <li><span>Neon Postgres policies</span></li>
+              <li><span>Queue + cron matcher</span></li>
+              <li><span>Read-only client portal</span></li>
+            </ol>
+            <p class="links">
+              <a href="https://fyj-console.vercel.app">Open the live app</a>
+              <a href="https://github.com/Saikiran-linux/fyj">Read the source</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section also" aria-labelledby="also-title">
+      <div class="wrap">
+        <h2 id="also-title">Also built</h2>
+        <ul class="also__list">
+          <li>
+            <h3>Rta</h3>
+            <p>A Swiss-modernist landing page with a serverless lead-capture endpoint and email alerts on every new lead.</p>
+            <p class="stack">React, Vercel Functions, Neon, Resend</p>
+            <p class="year">2026</p>
+          </li>
+          <li>
+            <h3>Job aggregator</h3>
+            <p>Searches LinkedIn, Indeed and Dice at once, removes duplicates across sources, and exports results to CSV or Excel.</p>
+            <p class="stack">Next.js, Supabase, Apify</p>
+            <p class="year">2025</p>
+          </li>
+          <li>
+            <h3>Job automation</h3>
+            <p>A browser agent that works through job sites, picks a model per task, and tracks LLM cost per run.</p>
+            <p class="stack">TypeScript, Stagehand, Playwright</p>
+            <p class="year">2025</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/Saikiran-linux/self_discover_agent">SELF-DISCOVER agent</a></h3>
+            <p>An implementation of the SELF-DISCOVER paper, where a model composes its own reasoning structure for each task before solving it.</p>
+            <p class="stack">Python, LLMs</p>
+            <p class="year">2025</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/Saikiran-linux/lang_graph_learn">Multi-agent teams</a></h3>
+            <p>A supervisor that routes work between specialist agents, then hierarchical teams of agents. <a href="https://www.kaggle.com/code/zero9labs/multiagent-supervisor">Notebook on Kaggle</a>.</p>
+            <p class="stack">LangGraph, Python</p>
+            <p class="year">2025</p>
+          </li>
+          <li>
+            <h3><a href="https://huggingface.co/zero9labs/qwen3_romantic_lora_model">Qwen3 LoRA</a></h3>
+            <p>A LoRA fine-tune of Qwen3, published on Hugging Face.</p>
+            <p class="stack">Fine-tuning, Hugging Face</p>
+            <p class="year">2025</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section background" id="background" aria-labelledby="background-title">
+      <div class="wrap background__grid">
+        <div>
+          <h2 id="background-title">Background</h2>
+          <p class="background__intro">Bachelor's degree from the Gandhi Institute of Technology and Management (GITAM). Most of what I know since then came from shipping: picking a hard, specific target and building until the dashboard says it's met.</p>
+        </div>
+        <dl class="toolkit">
+          <div>
+            <dt>Languages</dt>
+            <dd>Python, TypeScript, JavaScript, C++, SQL and PL/pgSQL</dd>
+          </div>
+          <div>
+            <dt>Data and infrastructure</dt>
+            <dd>Postgres with row-level security, Supabase, Neon, Cloudflare Workers, Queues, R2 and KV, Vercel, AWS, GitHub Actions, Linux</dd>
+          </div>
+          <div>
+            <dt>ML and agents</dt>
+            <dd>TensorFlow, LangGraph, LoRA fine-tuning, browser agents, MCP servers</dd>
+          </div>
+          <div>
+            <dt>Interfaces</dt>
+            <dd>Next.js, React, Tailwind, shadcn/ui, Flutter</dd>
+          </div>
+        </dl>
+
+        <div class="studying">
+          <h3>Currently studying</h3>
+          <ul>
+            <li><a href="https://github.com/Saikiran-linux/AIOS">AIOS</a>, an operating system for LLM agents</li>
+            <li><a href="https://github.com/Saikiran-linux/dgm">Darwin Gödel Machine</a>, agents that rewrite and improve themselves</li>
+            <li><a href="https://github.com/Saikiran-linux/TradingAgents">TradingAgents</a>, a multi-agent LLM trading framework</li>
+            <li><a href="https://github.com/Saikiran-linux/LLMs-from-scratch">LLMs from scratch</a>, a GPT-style model in PyTorch, step by step</li>
+            <li><a href="https://github.com/Saikiran-linux/LeLamp">LeLamp</a>, an open-source expressive robot lamp</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Building something that has to keep running on its own?</h2>
+      <p class="contact__lede">I'd like to hear about it. The quickest way to reach me is on GitHub.</p>
+      <ul class="contact__links">
+        <li><a href="https://github.com/Saikiran-linux">GitHub</a></li>
+        <li><a href="https://huggingface.co/zero9labs">Hugging Face</a></li>
+        <li><a href="https://www.kaggle.com/zero9labs">Kaggle</a></li>
+      </ul>
+      <p class="colophon">© 2026 Sai Kiran. Set in Archivo, from expanded headlines to condensed readouts.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

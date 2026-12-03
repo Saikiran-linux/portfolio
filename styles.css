@@ -1,0 +1,562 @@
+/* ------------------------------------------------------------------
+   Tokens
+   Palette comes from a flight instrument: the attitude indicator's
+   sky and ground, its amber aircraft symbol, and a cool paper for
+   reading. One family (Archivo); width does the hierarchy work.
+------------------------------------------------------------------- */
+:root {
+  --sky: #2f4f7f;
+  --sky-high: #22406b;
+  --sky-low: #3d6699;
+  --ground: #7a5233;
+  --ground-low: #5e3f27;
+  --amber: #f2b705;
+  --paper: #f3f5f8;
+  --ink: #18202b;
+  --ink-soft: #4a5566;
+  --rule: #d3dae3;
+
+  --wide: 125%;
+  --semi: 112%;
+  --condensed: 78%;
+
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.5rem;
+  --step-2: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+  --step-3: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --step-hero: clamp(3.75rem, 1rem + 12vw, 11rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --measure: 66ch;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-stretch: 100%;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s, text-decoration-thickness 0.15s;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.hero :focus-visible,
+.contact :focus-visible { outline-color: var(--amber); }
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ------------------------------------------------------------------
+   Hero: a working attitude indicator
+------------------------------------------------------------------- */
+.hero {
+  --cx: 50%;
+  --cy: 39%;
+  --roll: 0deg;
+  --pitch: 0px;
+  --k: 9px; /* pixels per degree of pitch, set from JS */
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  color: #fff;
+  background: var(--sky);
+}
+
+.horizon {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.world {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: 400vmax;
+  height: 400vmax;
+  translate: -50% -50%;
+  transform: rotate(calc(var(--roll) * -1)) translateY(var(--pitch));
+  will-change: transform;
+  background: linear-gradient(
+    to bottom,
+    var(--sky-high) 0%,
+    var(--sky) 42%,
+    var(--sky-low) 50%,
+    var(--ground) 50%,
+    var(--ground-low) 58%,
+    #4c321f 100%
+  );
+}
+.world::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  translate: 0 -50%;
+  background: rgb(255 255 255 / 0.9);
+}
+
+/* The pitch ladder only shows through a window around the aircraft,
+   the way it does on a real instrument, so it never crosses the copy. */
+.scope {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: min(24rem, 80vw);
+  height: 17rem;
+  translate: -50% -50%;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent);
+  mask-image: radial-gradient(closest-side, #000 58%, transparent);
+}
+.ladder {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: rotate(calc(var(--roll) * -1)) translateY(var(--pitch));
+  will-change: transform;
+}
+.rung {
+  position: absolute;
+  left: 0;
+  top: calc(var(--d) * var(--k) * -1);
+  width: 3.5rem;
+  height: 1.5px;
+  translate: -50% -50%;
+  background: rgb(255 255 255 / 0.5);
+}
+.rung--long { width: 8.5rem; }
+.rung i {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  font-style: normal;
+  font-size: 0.75rem;
+  font-stretch: var(--condensed);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.62);
+}
+.rung i:first-child { right: calc(100% + 0.5rem); }
+.rung i:last-child { left: calc(100% + 0.5rem); }
+
+.bank,
+.aircraft {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: min(30rem, 86vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: visible;
+}
+.bank {
+  color: rgb(255 255 255 / 0.72);
+  transform: rotate(calc(var(--roll) * -1));
+}
+.aircraft__index { fill: var(--amber); }
+.aircraft__wings path,
+.aircraft__wings rect {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 7;
+  stroke-linejoin: miter;
+  stroke-linecap: square;
+  paint-order: stroke;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.35));
+}
+.aircraft__wings rect { fill: var(--amber); stroke-width: 0; }
+
+/* Hero content */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.25rem var(--gutter);
+  font-size: var(--step--1);
+  font-stretch: var(--semi);
+  font-weight: 500;
+}
+.topbar__home {
+  font-weight: 700;
+  text-decoration: none;
+}
+.topbar ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 1.5rem;
+}
+.topbar a { text-decoration-color: rgb(255 255 255 / 0.45); }
+.topbar ul a { text-decoration-line: none; }
+.topbar ul a:hover { text-decoration-line: underline; }
+
+.hero__copy {
+  grid-row: 3;
+  padding: 0 var(--gutter) clamp(1.5rem, 4vh, 3rem);
+  text-shadow: 0 1px 24px rgb(20 26 36 / 0.25);
+}
+.hero h1 {
+  font-size: var(--step-hero);
+  font-stretch: var(--wide);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em;
+}
+.lede {
+  max-width: 40ch;
+  margin-top: clamp(1rem, 2.5vh, 1.75rem);
+  font-size: clamp(1.125rem, 0.95rem + 0.7vw, 1.4rem);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.instrument {
+  grid-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding: 1rem var(--gutter) 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  font-size: var(--step--1);
+  font-stretch: var(--condensed);
+  color: rgb(255 255 255 / 0.82);
+}
+.readout {
+  display: flex;
+  gap: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.readout b {
+  display: inline-block;
+  min-width: 3.4em;
+  font-weight: 600;
+  color: var(--amber);
+}
+.hint { max-width: 62ch; }
+@media (hover: none) {
+  .hint__pointer { display: none; }
+}
+
+/* ------------------------------------------------------------------
+   Sections
+------------------------------------------------------------------- */
+.section { padding-block: clamp(4rem, 10vw, 8rem); }
+
+.section h2,
+.contact h2 {
+  font-size: var(--step-3);
+  font-stretch: var(--wide);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.25rem;
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+  font-stretch: var(--condensed);
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selected work */
+.work h2 { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  border-top: 2px solid var(--ink);
+}
+.project:last-child { padding-bottom: 0; }
+
+.project h3 {
+  font-size: var(--step-2);
+  font-stretch: var(--semi);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.project__body > p:first-child { max-width: var(--measure); }
+
+/* Signal path: each project's real data flow, drawn as a chain */
+.signal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.75rem;
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  font-stretch: var(--condensed);
+  font-weight: 550;
+  line-height: 1.2;
+}
+.signal li {
+  display: flex;
+  align-items: center;
+}
+.signal span {
+  padding: 0.45rem 0.8rem 0.5rem;
+  border: 1.5px solid var(--sky);
+  border-radius: 999px;
+  color: var(--sky);
+  background: #fff;
+}
+.signal li:first-child span {
+  background: var(--sky);
+  color: #fff;
+}
+.signal li:not(:last-child)::after {
+  content: "";
+  width: 1.75rem;
+  height: 10px;
+  margin-inline: 0.25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10'%3E%3Cpath d='M0 5h25' stroke='%232f4f7f' stroke-width='1.5'/%3E%3Cpath d='M21 1l5 4-5 4' fill='none' stroke='%232f4f7f' stroke-width='1.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+.links a { text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+.links a:hover { text-decoration-thickness: 3px; }
+
+/* Also built */
+.also { background: #fff; }
+.also h2 { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.also__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 15rem) 3rem;
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.also__list li:last-child { border-bottom: 1px solid var(--rule); }
+.also__list h3 {
+  font-size: var(--step-0);
+  font-stretch: var(--semi);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.also__list p { max-width: 58ch; }
+.also__list .stack,
+.also__list .year {
+  font-size: var(--step--1);
+  font-stretch: var(--condensed);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.also__list .year {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Background */
+.background__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 6vw, 5rem);
+}
+.background__intro {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+.toolkit {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  padding-top: 0.5rem;
+}
+.toolkit div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.toolkit div:first-child { border-top: 2px solid var(--ink); }
+.toolkit dt {
+  font-stretch: var(--semi);
+  font-weight: 700;
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+.toolkit dd { max-width: 52ch; }
+
+.studying { grid-column: 1 / -1; }
+.studying h3 {
+  font-size: var(--step-1);
+  font-stretch: var(--semi);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.studying ul {
+  columns: 2 22rem;
+  column-gap: clamp(2rem, 5vw, 4rem);
+}
+.studying li {
+  break-inside: avoid;
+  padding-block: 0.5rem;
+  color: var(--ink-soft);
+}
+.studying a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--rule);
+}
+.studying a:hover { text-decoration-color: var(--ink); }
+
+/* Contact: the page lands back on the sky it took off from */
+.contact {
+  position: relative;
+  padding-block: clamp(4.5rem, 11vw, 9rem) 2rem;
+  background: var(--sky);
+  color: #fff;
+  border-top: 2px solid rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 3px 0 var(--ground);
+}
+.contact h2 { max-width: 18ch; }
+.contact__lede {
+  max-width: 46ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.375rem);
+  color: rgb(255 255 255 / 0.88);
+}
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.25rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  font-size: var(--step-2);
+  font-stretch: var(--semi);
+  font-weight: 700;
+}
+.contact__links a {
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+.contact__links a:hover { text-decoration-thickness: 5px; }
+.colophon {
+  margin-top: clamp(4rem, 10vw, 7rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  font-size: var(--step--1);
+  font-stretch: var(--condensed);
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* ------------------------------------------------------------------
+   Responsive
+------------------------------------------------------------------- */
+@media (max-width: 60rem) {
+  .also__list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .also__list h3 { grid-column: 1; }
+  .also__list .year { grid-column: 2; grid-row: 1; }
+  .also__list p:not(.year) { grid-column: 1 / -1; }
+  .background__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 48rem) {
+  .hero { --cy: 36%; }
+  .topbar ul { gap: 0.25rem 1rem; }
+  .topbar li:nth-child(2) { display: none; }
+  .project { grid-template-columns: minmax(0, 1fr); }
+  .toolkit div { grid-template-columns: minmax(0, 1fr); }
+  .rung--long { width: 6rem; }
+
+  .signal {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0;
+  }
+  .signal li { flex-direction: column; align-items: flex-start; }
+  .signal li:not(:last-child)::after {
+    width: 10px;
+    height: 1.1rem;
+    margin: 0.2rem 0 0.2rem 1.1rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M5 0v15' stroke='%232f4f7f' stroke-width='1.5'/%3E%3Cpath d='M1 11l4 5 4-5' fill='none' stroke='%232f4f7f' stroke-width='1.5'/%3E%3C/svg%3E");
+  }
+}
+
+@media (max-width: 30rem) {
+  .topbar__home { display: none; }
+  .topbar { justify-content: flex-start; }
+  .topbar ul { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
