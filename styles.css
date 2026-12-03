@@ -97,7 +97,7 @@ a:hover { text-decoration-thickness: 2px; }
 ------------------------------------------------------------------- */
 .hero {
   --cx: 50%;
-  --cy: 39%;
+  --cy: 36%;
   --roll: 0deg;
   --pitch: 0px;
   --k: 9px; /* pixels per degree of pitch, set from JS */
@@ -105,8 +105,8 @@ a:hover { text-decoration-thickness: 2px; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: max(100vh, 46rem);
+  min-height: max(100svh, 46rem);
   display: grid;
   grid-template-rows: auto 1fr auto auto;
   color: #fff;
