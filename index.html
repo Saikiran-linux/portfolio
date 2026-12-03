@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sai Kiran — AI built around people</title>
-  <meta name="description" content="Sai Kiran builds AI around people, not just around code and browsers. Essays on ambient context and real-time systems, and the projects that test them.">
+  <meta name="description" content="Sai Kiran builds AI around people, not just around code and browsers: real-time systems, ambient context, continuous memory, verification and new interaction models.">
   <meta property="og:title" content="Sai Kiran">
   <meta property="og:description" content="AI built around people, not just around code and browsers.">
   <meta property="og:type" content="website">
@@ -33,7 +33,7 @@
 
     <div class="hero__copy">
       <h1>I build AI around people, not just around code and browsers.</h1>
-      <p class="lede">Today we reach intelligence through a chat box or a code editor. I think it should already know your context, and reach into the physical world as easily as the digital one. The essays below work out why. The projects under them try to prove it.</p>
+      <p class="lede">Today we reach intelligence through a chat box or a code editor. I think it should already know your context, and reach into the physical world as easily as the digital one. The essays below lay out the system that takes, part by part, and the projects lay its foundations.</p>
       <p class="hero__hint"><span class="hint__pointer">Move your pointer. </span>Your context moves with you, so you never have to carry it.</p>
     </div>
   </header>
@@ -42,69 +42,93 @@
     <section class="section" id="essays" aria-labelledby="essays-title">
       <h2 class="section__label" id="essays-title">Essays</h2>
       <div class="section__body">
-        <p class="section__intro">Most of these are still being written. The dial beside each one shows how far along it is.</p>
-
         <article class="entry" id="e-future">
           <h3>A future with AI</h3>
           <p class="status"><span class="dial" style="--p:50"></span>Drafting</p>
           <p>We still reach intelligence through interfaces inherited from ordinary computing, so most people assume a chat box and a code editor are all it's for. Built around a person instead, starting with glasses, earbuds and a ring, it becomes one layer that serves every part of life, the way electricity ended up powering far more than factories.</p>
-          <p class="relates">Tested by <a href="#p-gap">The Intelligence Gap</a> and <a href="#p-env">Intelligent environments</a></p>
         </article>
 
-        <article class="entry" id="e-context">
-          <h3>Removing context loading from AI–human interfaces</h3>
-          <p class="status"><span class="dial" style="--p:25"></span>Notes</p>
-          <p>What if the interface never asked you to load context: no pasting, no re-explaining, no setup? The way there is observation through cameras and sensors, which runs straight into privacy. Keeping intelligence on the device answers that, but the most capable models still live in the cloud.</p>
-          <p class="relates">Tested by <a href="#p-gap">The Intelligence Gap</a>, <a href="#p-brain">Company brain</a> and <a href="#p-fyj">fyj</a></p>
-        </article>
+        <div class="system">
+          <p class="system__intro">Getting there takes five parts. Here they are in the order information moves through them, ending at the person. Most of these essays are still being written; the dial shows how far along each one is.</p>
 
-        <article class="entry" id="e-realtime">
-          <h3>Real-time systems</h3>
-          <p class="status"><span class="dial" style="--p:25"></span>Notes</p>
-          <p>An AI that runs on live streams rather than prompts: the web, sensors, and the events of your own life. Recognizing people is a must-have.</p>
-          <p class="relates">Tested by <a href="#p-autopilot">AI-GP autopilot</a>, <a href="#p-fyj">fyj</a> and <a href="#p-env">Intelligent environments</a></p>
-        </article>
+          <ol class="flow" aria-label="The five parts, in order">
+            <li><a href="#e-realtime"><span class="flow__node"></span>Real-time</a></li>
+            <li><a href="#e-context"><span class="flow__node"></span>Context</a></li>
+            <li><a href="#e-memory"><span class="flow__node"></span>Memory</a></li>
+            <li><a href="#e-verify"><span class="flow__node"></span>Verification</a></li>
+            <li><a href="#e-interaction"><span class="flow__node"></span>Interaction</a></li>
+            <li class="flow__you"><span><span class="flow__node"></span>You</span></li>
+          </ol>
 
-        <p class="next"><span class="dial" style="--p:0"></span>Next to write: interaction models, continuous memory machines, and verifiers and evals.</p>
+          <article class="entry part" id="e-realtime">
+            <h3><span class="part__n">1</span>Real-time systems</h3>
+            <p class="status"><span class="dial" style="--p:25"></span>Notes</p>
+            <p>The system runs on live streams instead of prompts: the web, sensors, and the events of your own life, all connected. Recognizing people is a must-have.</p>
+            <p class="relates">Foundations: <a href="#p-autopilot">AI-GP autopilot</a>, <a href="#p-fyj">fyj</a>, <a href="#p-env">Intelligent environments</a></p>
+          </article>
+
+          <article class="entry part" id="e-context">
+            <h3><span class="part__n">2</span>Removing context loading from AI–human interfaces</h3>
+            <p class="status"><span class="dial" style="--p:25"></span>Notes</p>
+            <p>The interface never asks you to load context: no pasting, no re-explaining, no setup. Observing through cameras and sensors gets there, and runs straight into privacy. Keeping intelligence on the device answers that, but the most capable models still live in the cloud.</p>
+            <p class="relates">Foundations: <a href="#p-fyj">fyj</a>, <a href="#p-brain">Company brain</a></p>
+          </article>
+
+          <article class="entry part" id="e-memory">
+            <h3><span class="part__n">3</span>Continuous memory machines</h3>
+            <p class="status"><span class="dial" style="--p:10"></span>Collecting sources</p>
+            <p>Memory that keeps building as you live instead of starting over with every conversation, so context that has been loaded once stays loaded.</p>
+            <p class="relates">Foundations: <a href="#x-memory">Agent memory</a>, <a href="#p-brain">Company brain</a></p>
+          </article>
+
+          <article class="entry part" id="e-verify">
+            <h3><span class="part__n">4</span>Verifiers and evals</h3>
+            <p class="status"><span class="dial" style="--p:0"></span>Not written yet</p>
+            <p>Before a system acts on your behalf, something has to check that it got it right. Verifiers and evals are how it earns the trust to act without asking.</p>
+            <p class="relates">Foundations: <a href="#x-rsi">Self-improving agents</a>, <a href="#x-discover">Self-discovering agent</a></p>
+          </article>
+
+          <article class="entry part" id="e-interaction">
+            <h3><span class="part__n">5</span>Interaction models</h3>
+            <p class="status"><span class="dial" style="--p:0"></span>Not written yet</p>
+            <p>How a person and an AI work together once the chat box stops being the only way in: through glasses, earbuds, a ring, and the spaces around you.</p>
+            <p class="relates">Foundations: <a href="#x-proactive">Proactive agents</a>, <a href="#p-env">Intelligent environments</a></p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
       <h2 class="section__label" id="projects-title">Projects</h2>
       <div class="section__body">
-        <article class="entry" id="p-gap">
-          <h3>The Intelligence Gap</h3>
-          <p class="status"><span class="dial" style="--p:25"></span>Planning</p>
-          <p>A personal intelligence system. It joins world, city and personal signals, from your local job market and air quality to your own sleep, into a single timeline, and tells you what matters before you think to ask.</p>
-          <p class="relates">Answers <a href="#e-future">A future with AI</a>, <a href="#e-context">Removing context loading</a> and <a href="#e-realtime">Real-time systems</a></p>
-        </article>
+        <p class="section__intro">Some of these are built; some are next. Each one lays groundwork for a part of the system.</p>
 
         <article class="entry" id="p-env">
           <h3>Intelligent environments</h3>
           <p class="status"><span class="dial" style="--p:10"></span>Planned</p>
           <p>A demo where an AI observes a home and takes actions in it. AI shouldn't live only in digital spaces. It has to see and act in physical ones too.</p>
-          <p class="relates">Answers <a href="#e-future">A future with AI</a> and <a href="#e-realtime">Real-time systems</a></p>
+          <p class="relates">For <a href="#e-realtime">Real-time systems</a> and <a href="#e-interaction">Interaction models</a></p>
         </article>
 
         <article class="entry" id="p-brain">
           <h3>Company brain</h3>
           <p class="status"><span class="dial" style="--p:10"></span>Planned</p>
           <p>A knowledge base a company actually thinks with: anyone can ask about anything that has happened or is happening, in the spirit of what Stripe and Cerebras built for themselves.</p>
-          <p class="relates">Answers <a href="#e-context">Removing context loading</a></p>
+          <p class="relates">For <a href="#e-context">Removing context loading</a> and <a href="#e-memory">Continuous memory</a></p>
         </article>
 
         <article class="entry" id="p-autopilot">
           <h3>AI-GP autopilot</h3>
           <p class="status"><span class="dial" style="--p:100"></span>Built</p>
           <p>Flies a racing drone through gates in a simulator from a camera and an IMU alone, with zero human input, on a flight controller written from scratch. Perception to action, in real time.</p>
-          <p class="relates">Answers <a href="#e-realtime">Real-time systems</a></p>
+          <p class="relates">For <a href="#e-realtime">Real-time systems</a></p>
         </article>
 
         <article class="entry" id="p-fyj">
           <h3>fyj</h3>
           <p class="status"><span class="dial" style="--p:100"></span>Built and live</p>
           <p>Reads the job boards of 2,500 companies twice a day and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.</p>
-          <p class="relates">Answers <a href="#e-context">Removing context loading</a> and <a href="#e-realtime">Real-time systems</a></p>
+          <p class="relates">For <a href="#e-realtime">Real-time systems</a> and <a href="#e-context">Removing context loading</a></p>
           <p class="links">
             <a href="https://fyj-console.vercel.app">Console</a>
             <a href="https://fyj-scanner.vercel.app">Scanner</a>
@@ -119,6 +143,22 @@
       <div class="section__body">
         <p class="section__intro">Open questions I'm reading and building around.</p>
         <ul class="questions">
+          <li id="x-memory">
+            <h3>Agent memory</h3>
+            <p>What an agent should keep from everything it sees, and how it finds it again.</p>
+          </li>
+          <li id="x-proactive">
+            <h3>Proactive agents</h3>
+            <p>Agents that act before they're asked.</p>
+          </li>
+          <li id="x-rsi">
+            <h3>Self-improving agents</h3>
+            <p>Agents that improve their own capability loop.</p>
+          </li>
+          <li id="x-discover">
+            <h3><a href="https://github.com/Saikiran-linux/self_discover_agent">Self-discovering agent</a></h3>
+            <p>A model that composes its own reasoning structure for each task before solving it. Built.</p>
+          </li>
           <li>
             <h3>World models</h3>
             <p>How can an agent build, update and use an internal model of the world to predict outcomes and plan?</p>
@@ -131,16 +171,8 @@
             <h3>Energy-based transformers</h3>
             <p>Reading attention as associative memory, through <cite>Hopfield Networks is All You Need</cite>.</p>
           </li>
-          <li>
-            <h3>Self-improving agents</h3>
-            <p>Agents that improve their own capability loop.</p>
-          </li>
-          <li>
-            <h3><a href="https://github.com/Saikiran-linux/self_discover_agent">Self-discovering agent</a></h3>
-            <p>A model that composes its own reasoning structure for each task before solving it. Built.</p>
-          </li>
         </ul>
-        <p class="next">Also on the list: joint embedding predictive architectures, agent memory, proactive agents, automated research, and interpretability.</p>
+        <p class="next">Also on the list: joint embedding predictive architectures, automated research, and interpretability.</p>
       </div>
     </section>
 
@@ -173,7 +205,9 @@
 
   <footer class="contact" id="contact">
     <p class="contact__line">Always happy to talk about anything being built.</p>
+    <p class="contact__note">Email is the best way to reach me.</p>
     <ul class="contact__links">
+      <li><a href="mailto:somasaikiranreddy98@gmail.com">Email</a></li>
       <li><a href="https://github.com/Saikiran-linux">GitHub</a></li>
       <li><a href="https://x.com/kirrr_reddy">X</a></li>
     </ul>
