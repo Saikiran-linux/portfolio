@@ -37,12 +37,10 @@
           <a class="pick" role="tab" id="pick-future" href="#essays/future" aria-controls="essay-future" aria-selected="true">
             <span class="pick__n" aria-hidden="true"></span>
             <span class="pick__title">A future with AI</span>
-            <span class="pick__meta"><span class="dial" style="--p:50"></span>Drafting</span>
           </a>
           <a class="pick" role="tab" id="pick-context" href="#essays/context" aria-controls="essay-context" aria-selected="false" tabindex="-1">
             <span class="pick__n" aria-hidden="true"></span>
             <span class="pick__title">Removing context loading from AI–human interfaces</span>
-            <span class="pick__meta"><span class="dial" style="--p:25"></span>Notes</span>
           </a>
         </div>
       </div>
@@ -50,7 +48,6 @@
       <div class="reader">
         <article class="essay" id="essay-future" role="tabpanel" aria-labelledby="pick-future" tabindex="0">
           <h2>A future with AI</h2>
-          <p class="status"><span class="dial" style="--p:50"></span>Drafting</p>
           <p>Today we reach intelligence through a chat box or a code editor, interfaces inherited from ordinary computing, so most people assume that's all it's for.</p>
           <p>Built around a person instead, starting with glasses, earbuds and a ring, it becomes one layer that serves every part of life, the way electricity ended up powering far more than factories. It should already know your context, and reach into the physical world as easily as the digital one.</p>
           <p>Getting there takes five things: real-time systems, interfaces that don't need context loaded into them, continuous memory, verification, and new interaction models. Context loading gets its own essay; the rest are <a href="#projects">projects</a>, alongside the work that lays their foundations.</p>
@@ -58,7 +55,6 @@
 
         <article class="essay" id="essay-context" role="tabpanel" aria-labelledby="pick-context" tabindex="0" hidden>
           <h2>Removing context loading from AI–human interfaces</h2>
-          <p class="status"><span class="dial" style="--p:25"></span>Notes</p>
           <p>The interface never asks you to load context: no pasting, no re-explaining, no setup. Observing through cameras and sensors gets there, and runs straight into privacy. Keeping intelligence on the device answers that, but the most capable models still live in the cloud.</p>
           <div class="essay__found">
             <p>Foundations: <a href="#projects/fyj">fyj</a>, <a href="#projects/company-brain">Company brain</a></p>
@@ -85,33 +81,25 @@
             <h3><span class="row__n">1</span>Real-time systems</h3>
             <div class="row__body">
               <p>The system runs on live streams instead of prompts: the web, sensors, and the events of your own life, all connected. Recognizing people is a must-have.</p>
-              <p class="row__found">Foundations: <a href="#projects/autopilot">AI-GP autopilot</a>, <a href="#projects/fyj">fyj</a>, <a href="#projects/environments">Intelligent environments</a></p>
             </div>
-            <p class="row__status"><span class="dial" style="--p:25"></span>Notes</p>
           </li>
           <li class="row" id="proj-memory" tabindex="-1">
             <h3><span class="row__n">2</span>Continuous memory machines</h3>
             <div class="row__body">
               <p>Memory that keeps building as you live instead of starting over with every conversation, so context that has been loaded once stays loaded.</p>
-              <p class="row__found">Foundations: <a href="#projects/company-brain">Company brain</a></p>
             </div>
-            <p class="row__status"><span class="dial" style="--p:10"></span>Collecting sources</p>
           </li>
           <li class="row" id="proj-verify" tabindex="-1">
             <h3><span class="row__n">3</span>Verifiers and evals</h3>
             <div class="row__body">
               <p>Before a system acts on your behalf, something has to check that it got it right. Verifiers and evals are how it earns the trust to act without asking.</p>
-              <p class="row__found">Foundations: <a href="#projects/self-discovering">Self-discovering agent</a></p>
             </div>
-            <p class="row__status"><span class="dial" style="--p:0"></span>Not started</p>
           </li>
           <li class="row" id="proj-interaction" tabindex="-1">
             <h3><span class="row__n">4</span>Interaction models</h3>
             <div class="row__body">
               <p>How a person and an AI work together once the chat box stops being the only way in: through glasses, earbuds, a ring, and the spaces around you.</p>
-              <p class="row__found">Foundations: <a href="#projects/environments">Intelligent environments</a></p>
             </div>
-            <p class="row__status"><span class="dial" style="--p:0"></span>Not started</p>
           </li>
         </ol>
       </section>
@@ -129,14 +117,12 @@
                 <a href="https://github.com/Saikiran-linux/fyj">Source</a>
               </p>
             </div>
-            <p class="row__for">For <a href="#projects/realtime">Real-time</a>, <a href="#essays/context">Context</a></p>
           </li>
           <li class="row" id="proj-autopilot" tabindex="-1">
             <h3>AI-GP autopilot</h3>
             <div class="row__body">
               <p>Flies a racing drone through gates in a simulator from a camera and an IMU alone, with zero human input, on a flight controller written from scratch. Perception to action, in real time.</p>
             </div>
-            <p class="row__for">For <a href="#projects/realtime">Real-time</a></p>
           </li>
           <li class="row" id="proj-self-discovering" tabindex="-1">
             <h3>Self-discovering agent</h3>
@@ -144,7 +130,6 @@
               <p>A model that composes its own reasoning structure for each task before solving it.</p>
               <p class="links"><a href="https://github.com/Saikiran-linux/self_discover_agent">Source</a></p>
             </div>
-            <p class="row__for">For <a href="#projects/verify">Verification</a></p>
           </li>
         </ul>
       </section>
@@ -157,14 +142,12 @@
             <div class="row__body">
               <p>A demo where an AI observes a home and takes actions in it. AI shouldn't live only in digital spaces. It has to see and act in physical ones too.</p>
             </div>
-            <p class="row__for">For <a href="#projects/realtime">Real-time</a>, <a href="#projects/interaction">Interaction</a></p>
           </li>
           <li class="row" id="proj-company-brain" tabindex="-1">
             <h3>Company brain</h3>
             <div class="row__body">
               <p>A knowledge base a company actually thinks with: anyone can ask about anything that has happened or is happening, in the spirit of what Stripe and Cerebras built for themselves.</p>
             </div>
-            <p class="row__for">For <a href="#essays/context">Context</a>, <a href="#projects/memory">Memory</a></p>
           </li>
         </ul>
       </section>
