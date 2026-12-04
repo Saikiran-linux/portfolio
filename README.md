@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies. Served by GitHub
 Three tabs:
 
 - **Essays** (the landing tab) opens on *A future with AI*; the list on the right switches to *Removing context loading from AI–human interfaces* and any essays added later.
-- **Projects** starts with the parts of the system (real-time, memory, verification, interaction), then built work, planned work and open experiments. Each part lists its foundations, and each project links back to the parts it serves.
+- **Projects** starts with the parts of the system (real-time, memory, verification, interaction), then built work and planned work. Each part lists its foundations, and each project links back to the parts it serves.
 - **About** has the background, the learning path and the toolkit.
 
 The design is a white page, one ink and hairline rules. Essays are set in Newsreader, everything
