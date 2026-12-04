@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sai Kiran — AI built around people</title>
-  <meta name="description" content="Sai Kiran builds AI around people, not just around code and browsers: essays on real-time systems, ambient context, continuous memory, verification and interaction models, and the projects that lay their foundations.">
+  <meta name="description" content="Sai Kiran builds AI around people, not just around code and browsers: real-time systems, ambient context, continuous memory, verification and interaction models, and the projects that lay their foundations.">
   <meta property="og:title" content="Sai Kiran">
   <meta property="og:description" content="AI built around people, not just around code and browsers.">
   <meta property="og:type" content="website">
@@ -19,10 +19,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top wrap">
-    <div class="id">
-      <h1 class="name"><a href="#essays/future">Sai Kiran</a></h1>
-      <p class="stance">I build AI around people, not just around code and browsers.</p>
-    </div>
+    <h1 class="sr-only">Sai Kiran</h1>
     <div class="tabs" role="tablist" aria-label="Sections">
       <a class="tab" role="tab" id="tab-essays" href="#essays" aria-controls="panel-essays" aria-selected="true">Essays</a>
       <a class="tab" role="tab" id="tab-projects" href="#projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">Projects</a>
@@ -42,145 +39,83 @@
             <span class="pick__title">A future with AI</span>
             <span class="pick__meta"><span class="dial" style="--p:50"></span>Drafting</span>
           </a>
-          <a class="pick" role="tab" id="pick-realtime" href="#essays/realtime" aria-controls="essay-realtime" aria-selected="false" tabindex="-1">
-            <span class="pick__n">1</span>
-            <span class="pick__title">Real-time systems</span>
-            <span class="pick__meta"><span class="dial" style="--p:25"></span>Notes</span>
-          </a>
           <a class="pick" role="tab" id="pick-context" href="#essays/context" aria-controls="essay-context" aria-selected="false" tabindex="-1">
-            <span class="pick__n">2</span>
-            <span class="pick__title">Removing context loading</span>
+            <span class="pick__n" aria-hidden="true"></span>
+            <span class="pick__title">Removing context loading from AI–human interfaces</span>
             <span class="pick__meta"><span class="dial" style="--p:25"></span>Notes</span>
-          </a>
-          <a class="pick" role="tab" id="pick-memory" href="#essays/memory" aria-controls="essay-memory" aria-selected="false" tabindex="-1">
-            <span class="pick__n">3</span>
-            <span class="pick__title">Continuous memory machines</span>
-            <span class="pick__meta"><span class="dial" style="--p:10"></span>Collecting sources</span>
-          </a>
-          <a class="pick" role="tab" id="pick-verify" href="#essays/verify" aria-controls="essay-verify" aria-selected="false" tabindex="-1">
-            <span class="pick__n">4</span>
-            <span class="pick__title">Verifiers and evals</span>
-            <span class="pick__meta"><span class="dial" style="--p:0"></span>Not written yet</span>
-          </a>
-          <a class="pick" role="tab" id="pick-interaction" href="#essays/interaction" aria-controls="essay-interaction" aria-selected="false" tabindex="-1">
-            <span class="pick__n">5</span>
-            <span class="pick__title">Interaction models</span>
-            <span class="pick__meta"><span class="dial" style="--p:0"></span>Not written yet</span>
           </a>
         </div>
-        <p class="index__note">Most of these are still being written. The dial shows how far along each one is.</p>
       </div>
 
       <div class="reader">
-        <ol class="flow flow--all" aria-label="The five parts, in the order information moves through them">
-          <li data-part="realtime"><a href="#essays/realtime"><span class="flow__dot"></span><span class="flow__label">Real-time</span></a></li>
-          <li data-part="context"><a href="#essays/context"><span class="flow__dot"></span><span class="flow__label">Context</span></a></li>
-          <li data-part="memory"><a href="#essays/memory"><span class="flow__dot"></span><span class="flow__label">Memory</span></a></li>
-          <li data-part="verify"><a href="#essays/verify"><span class="flow__dot"></span><span class="flow__label">Verification</span></a></li>
-          <li data-part="interaction"><a href="#essays/interaction"><span class="flow__dot"></span><span class="flow__label">Interaction</span></a></li>
-          <li data-part="future" class="flow__you"><a href="#essays/future" aria-current="step"><span class="flow__dot"></span><span class="flow__label">You</span></a></li>
-        </ol>
-
         <article class="essay" id="essay-future" role="tabpanel" aria-labelledby="pick-future" tabindex="0">
           <h2>A future with AI</h2>
           <p class="status"><span class="dial" style="--p:50"></span>Drafting</p>
           <p>Today we reach intelligence through a chat box or a code editor, interfaces inherited from ordinary computing, so most people assume that's all it's for.</p>
           <p>Built around a person instead, starting with glasses, earbuds and a ring, it becomes one layer that serves every part of life, the way electricity ended up powering far more than factories. It should already know your context, and reach into the physical world as easily as the digital one.</p>
-          <p>Getting there takes five parts. The line above shows them in the order information moves through them, ending at you. Each part has its own essay, and the projects lay its foundations.</p>
-          <p><a href="#essays/realtime">Start with part 1, Real-time systems</a></p>
-        </article>
-
-        <article class="essay" id="essay-realtime" role="tabpanel" aria-labelledby="pick-realtime" tabindex="0" hidden>
-          <h2>Real-time systems</h2>
-          <p class="status"><span class="dial" style="--p:25"></span>Notes<span class="status__part">Part 1 of 5</span></p>
-          <p>The system runs on live streams instead of prompts: the web, sensors, and the events of your own life, all connected. Recognizing people is a must-have.</p>
-          <div class="found">
-            <h3>Laying the foundations</h3>
-            <ul>
-              <li><a href="#projects/autopilot">AI-GP autopilot</a><span>Built</span></li>
-              <li><a href="#projects/fyj">fyj</a><span>Live</span></li>
-              <li><a href="#projects/environments">Intelligent environments</a><span>Planned</span></li>
-            </ul>
-          </div>
-          <nav class="turn" aria-label="More essays">
-            <a href="#essays/future"><span>Previous</span>A future with AI</a>
-            <a class="turn__next" href="#essays/context"><span>Next</span>Removing context loading</a>
-          </nav>
+          <p>Getting there takes five things: real-time systems, interfaces that don't need context loaded into them, continuous memory, verification, and new interaction models. Context loading gets its own essay; the rest are <a href="#projects">projects</a>, alongside the work that lays their foundations.</p>
         </article>
 
         <article class="essay" id="essay-context" role="tabpanel" aria-labelledby="pick-context" tabindex="0" hidden>
           <h2>Removing context loading from AI–human interfaces</h2>
-          <p class="status"><span class="dial" style="--p:25"></span>Notes<span class="status__part">Part 2 of 5</span></p>
+          <p class="status"><span class="dial" style="--p:25"></span>Notes</p>
           <p>The interface never asks you to load context: no pasting, no re-explaining, no setup. Observing through cameras and sensors gets there, and runs straight into privacy. Keeping intelligence on the device answers that, but the most capable models still live in the cloud.</p>
-          <div class="found">
-            <h3>Laying the foundations</h3>
-            <ul>
-              <li><a href="#projects/fyj">fyj</a><span>Live</span></li>
-              <li><a href="#projects/company-brain">Company brain</a><span>Planned</span></li>
-            </ul>
+          <div class="essay__found">
+            <p>Foundations: <a href="#projects/fyj">fyj</a>, <a href="#projects/company-brain">Company brain</a></p>
           </div>
-          <nav class="turn" aria-label="More essays">
-            <a href="#essays/realtime"><span>Previous</span>Real-time systems</a>
-            <a class="turn__next" href="#essays/memory"><span>Next</span>Continuous memory machines</a>
-          </nav>
-        </article>
-
-        <article class="essay" id="essay-memory" role="tabpanel" aria-labelledby="pick-memory" tabindex="0" hidden>
-          <h2>Continuous memory machines</h2>
-          <p class="status"><span class="dial" style="--p:10"></span>Collecting sources<span class="status__part">Part 3 of 5</span></p>
-          <p>Memory that keeps building as you live instead of starting over with every conversation, so context that has been loaded once stays loaded.</p>
-          <div class="found">
-            <h3>Laying the foundations</h3>
-            <ul>
-              <li><a href="#projects/agent-memory">Agent memory</a><span>Exploring</span></li>
-              <li><a href="#projects/company-brain">Company brain</a><span>Planned</span></li>
-            </ul>
-          </div>
-          <nav class="turn" aria-label="More essays">
-            <a href="#essays/context"><span>Previous</span>Removing context loading</a>
-            <a class="turn__next" href="#essays/verify"><span>Next</span>Verifiers and evals</a>
-          </nav>
-        </article>
-
-        <article class="essay" id="essay-verify" role="tabpanel" aria-labelledby="pick-verify" tabindex="0" hidden>
-          <h2>Verifiers and evals</h2>
-          <p class="status"><span class="dial" style="--p:0"></span>Not written yet<span class="status__part">Part 4 of 5</span></p>
-          <p>Before a system acts on your behalf, something has to check that it got it right. Verifiers and evals are how it earns the trust to act without asking.</p>
-          <div class="found">
-            <h3>Laying the foundations</h3>
-            <ul>
-              <li><a href="#projects/self-improving">Self-improving agents</a><span>Exploring</span></li>
-              <li><a href="#projects/self-discovering">Self-discovering agent</a><span>Built</span></li>
-            </ul>
-          </div>
-          <nav class="turn" aria-label="More essays">
-            <a href="#essays/memory"><span>Previous</span>Continuous memory machines</a>
-            <a class="turn__next" href="#essays/interaction"><span>Next</span>Interaction models</a>
-          </nav>
-        </article>
-
-        <article class="essay" id="essay-interaction" role="tabpanel" aria-labelledby="pick-interaction" tabindex="0" hidden>
-          <h2>Interaction models</h2>
-          <p class="status"><span class="dial" style="--p:0"></span>Not written yet<span class="status__part">Part 5 of 5</span></p>
-          <p>How a person and an AI work together once the chat box stops being the only way in: through glasses, earbuds, a ring, and the spaces around you.</p>
-          <div class="found">
-            <h3>Laying the foundations</h3>
-            <ul>
-              <li><a href="#projects/proactive">Proactive agents</a><span>Exploring</span></li>
-              <li><a href="#projects/environments">Intelligent environments</a><span>Planned</span></li>
-            </ul>
-          </div>
-          <nav class="turn" aria-label="More essays">
-            <a href="#essays/verify"><span>Previous</span>Verifiers and evals</a>
-            <a class="turn__next" href="#essays/future"><span>Back to the start</span>A future with AI</a>
-          </nav>
         </article>
       </div>
     </section>
 
     <!-- Projects -->
     <section class="panel projects" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
-      <p class="intro">What I've built, what I'm building next, and the questions I'm exploring. Each one names the essays it lays groundwork for.</p>
+      <p class="intro">The parts of a system built around a person, then the work that lays their foundations: what I've built, what I'm building next, and the questions I'm exploring.</p>
+
+      <div class="asks">
+        <h2>Two questions sit under everything I work on</h2>
+        <ol>
+          <li>How do you load context ambiently?</li>
+          <li>How do you give AI access to the places people actually live?</li>
+        </ol>
+      </div>
+
+      <section class="group" aria-labelledby="g-system">
+        <h2 id="g-system">The system, in the order information moves through it</h2>
+        <ol class="rows">
+          <li class="row" id="proj-realtime" tabindex="-1">
+            <h3><span class="row__n">1</span>Real-time systems</h3>
+            <div class="row__body">
+              <p>The system runs on live streams instead of prompts: the web, sensors, and the events of your own life, all connected. Recognizing people is a must-have.</p>
+              <p class="row__found">Foundations: <a href="#projects/autopilot">AI-GP autopilot</a>, <a href="#projects/fyj">fyj</a>, <a href="#projects/environments">Intelligent environments</a></p>
+            </div>
+            <p class="row__status"><span class="dial" style="--p:25"></span>Notes</p>
+          </li>
+          <li class="row" id="proj-memory" tabindex="-1">
+            <h3><span class="row__n">2</span>Continuous memory machines</h3>
+            <div class="row__body">
+              <p>Memory that keeps building as you live instead of starting over with every conversation, so context that has been loaded once stays loaded.</p>
+              <p class="row__found">Foundations: <a href="#projects/agent-memory">Agent memory</a>, <a href="#projects/company-brain">Company brain</a></p>
+            </div>
+            <p class="row__status"><span class="dial" style="--p:10"></span>Collecting sources</p>
+          </li>
+          <li class="row" id="proj-verify" tabindex="-1">
+            <h3><span class="row__n">3</span>Verifiers and evals</h3>
+            <div class="row__body">
+              <p>Before a system acts on your behalf, something has to check that it got it right. Verifiers and evals are how it earns the trust to act without asking.</p>
+              <p class="row__found">Foundations: <a href="#projects/self-improving">Self-improving agents</a>, <a href="#projects/self-discovering">Self-discovering agent</a></p>
+            </div>
+            <p class="row__status"><span class="dial" style="--p:0"></span>Not started</p>
+          </li>
+          <li class="row" id="proj-interaction" tabindex="-1">
+            <h3><span class="row__n">4</span>Interaction models</h3>
+            <div class="row__body">
+              <p>How a person and an AI work together once the chat box stops being the only way in: through glasses, earbuds, a ring, and the spaces around you.</p>
+              <p class="row__found">Foundations: <a href="#projects/proactive">Proactive agents</a>, <a href="#projects/environments">Intelligent environments</a></p>
+            </div>
+            <p class="row__status"><span class="dial" style="--p:0"></span>Not started</p>
+          </li>
+        </ol>
+      </section>
 
       <section class="group" aria-labelledby="g-built">
         <h2 id="g-built">Built</h2>
@@ -195,14 +130,14 @@
                 <a href="https://github.com/Saikiran-linux/fyj">Source</a>
               </p>
             </div>
-            <p class="row__for">For <a href="#essays/realtime">Real-time</a>, <a href="#essays/context">Context</a></p>
+            <p class="row__for">For <a href="#projects/realtime">Real-time</a>, <a href="#essays/context">Context</a></p>
           </li>
           <li class="row" id="proj-autopilot" tabindex="-1">
             <h3>AI-GP autopilot</h3>
             <div class="row__body">
               <p>Flies a racing drone through gates in a simulator from a camera and an IMU alone, with zero human input, on a flight controller written from scratch. Perception to action, in real time.</p>
             </div>
-            <p class="row__for">For <a href="#essays/realtime">Real-time</a></p>
+            <p class="row__for">For <a href="#projects/realtime">Real-time</a></p>
           </li>
           <li class="row" id="proj-self-discovering" tabindex="-1">
             <h3>Self-discovering agent</h3>
@@ -210,7 +145,7 @@
               <p>A model that composes its own reasoning structure for each task before solving it.</p>
               <p class="links"><a href="https://github.com/Saikiran-linux/self_discover_agent">Source</a></p>
             </div>
-            <p class="row__for">For <a href="#essays/verify">Verification</a></p>
+            <p class="row__for">For <a href="#projects/verify">Verification</a></p>
           </li>
         </ul>
       </section>
@@ -223,14 +158,14 @@
             <div class="row__body">
               <p>A demo where an AI observes a home and takes actions in it. AI shouldn't live only in digital spaces. It has to see and act in physical ones too.</p>
             </div>
-            <p class="row__for">For <a href="#essays/realtime">Real-time</a>, <a href="#essays/interaction">Interaction</a></p>
+            <p class="row__for">For <a href="#projects/realtime">Real-time</a>, <a href="#projects/interaction">Interaction</a></p>
           </li>
           <li class="row" id="proj-company-brain" tabindex="-1">
             <h3>Company brain</h3>
             <div class="row__body">
               <p>A knowledge base a company actually thinks with: anyone can ask about anything that has happened or is happening, in the spirit of what Stripe and Cerebras built for themselves.</p>
             </div>
-            <p class="row__for">For <a href="#essays/context">Context</a>, <a href="#essays/memory">Memory</a></p>
+            <p class="row__for">For <a href="#essays/context">Context</a>, <a href="#projects/memory">Memory</a></p>
           </li>
         </ul>
       </section>
@@ -241,17 +176,17 @@
           <li class="row" id="proj-agent-memory" tabindex="-1">
             <h3>Agent memory</h3>
             <div class="row__body"><p>What an agent should keep from everything it sees, and how it finds it again.</p></div>
-            <p class="row__for">For <a href="#essays/memory">Memory</a></p>
+            <p class="row__for">For <a href="#projects/memory">Memory</a></p>
           </li>
           <li class="row" id="proj-proactive" tabindex="-1">
             <h3>Proactive agents</h3>
             <div class="row__body"><p>Agents that act before they're asked.</p></div>
-            <p class="row__for">For <a href="#essays/interaction">Interaction</a></p>
+            <p class="row__for">For <a href="#projects/interaction">Interaction</a></p>
           </li>
           <li class="row" id="proj-self-improving" tabindex="-1">
             <h3>Self-improving agents</h3>
             <div class="row__body"><p>Agents that improve their own capability loop.</p></div>
-            <p class="row__for">For <a href="#essays/verify">Verification</a></p>
+            <p class="row__for">For <a href="#projects/verify">Verification</a></p>
           </li>
           <li class="row" id="proj-world-models" tabindex="-1">
             <h3>World models</h3>
@@ -275,14 +210,6 @@
       <div class="about__story">
         <p>I went looking for AI after watching JARVIS in Iron Man as a kid, and tried to build one out of if-else statements. It didn't work, but the idea stayed. Years later a conversation with ChatGPT convinced me the real thing was close, so I started again from the ground up.</p>
         <p>Here is where I've landed. The internet left us with more information than anyone can use, and AI's job is to filter it down to what matters for you. That only works if your context loads ambiently instead of being typed in every time, and if the AI can reach the things around you, digital and physical. Then it stops being another chatbot on your phone and starts to feel like a superpower.</p>
-
-        <div class="asks">
-          <h2>Two questions sit under everything I work on</h2>
-          <ol>
-            <li>How do you load context ambiently?</li>
-            <li>How do you give AI access to the places people actually live?</li>
-          </ol>
-        </div>
       </div>
 
       <aside class="about__side">

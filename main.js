@@ -10,7 +10,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   const TABS = ["essays", "projects", "about"];
-  const ESSAYS = ["future", "realtime", "context", "memory", "verify", "interaction"];
+  const ESSAYS = ["future", "context"];
+  // These used to be essays; their old links now open them under Projects.
+  const MOVED = ["realtime", "memory", "verify", "interaction"];
 
   const byId = (prefix) => (id) => document.getElementById(prefix + id);
   const tab = byId("tab-");
@@ -21,8 +23,6 @@
   const top = $(".top");
   const tabsBar = $(".tabs");
   const pickList = $(".index__list");
-  const flow = $(".flow");
-  const flowLinks = $$(".flow a");
 
   const state = { tab: null, essay: "future" };
 
@@ -55,14 +55,6 @@
       essay(e).hidden = !on;
     });
     state.essay = id;
-
-    // The line shows the whole system on the opening essay, one part on the others.
-    flow.classList.toggle("flow--all", id === "future");
-    flowLinks.forEach((a) => {
-      if (a.parentElement.dataset.part === id) a.setAttribute("aria-current", "step");
-      else a.removeAttribute("aria-current");
-    });
-
     if (changed && animate) enter(essay(id));
 
     // On narrow screens the list scrolls sideways: keep the open essay in view.
@@ -91,8 +83,16 @@
   }
 
   function route(fromUser) {
-    const [head, sub] = decodeURIComponent(location.hash.slice(1)).split("/");
+    let [head, sub] = decodeURIComponent(location.hash.slice(1)).split("/");
     const before = state.tab + "/" + state.essay;
+
+    if (head === "essays" && MOVED.includes(sub)) {
+      head = "projects";
+      history.replaceState(null, "", "#projects/" + sub);
+    } else if (head === "projects" && ESSAYS.includes(sub)) {
+      head = "essays";
+      history.replaceState(null, "", "#essays/" + sub);
+    }
 
     if (head === "projects" || head === "about") {
       showTab(head, fromUser);

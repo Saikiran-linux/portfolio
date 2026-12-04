@@ -7,15 +7,12 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies. Served by GitHub
 
 Three tabs:
 
-- **Essays** (the landing tab) opens on *A future with AI*. The list on the right switches
-  between that essay and the five essays on the parts of the system. A thin line above each
-  essay shows the five parts in order, ending at "You", and marks the part being read.
-- **Projects** lists built work, planned work and open experiments. Each row names the essays
-  it lays groundwork for.
+- **Essays** (the landing tab) opens on *A future with AI*; the list on the right switches to *Removing context loading from AI–human interfaces* and any essays added later.
+- **Projects** starts with the parts of the system (real-time, memory, verification, interaction), then built work, planned work and open experiments. Each part lists its foundations, and each project links back to the parts it serves.
 - **About** has the background, the learning path and the toolkit.
 
 The design is a white page, one ink and hairline rules. Essays are set in Newsreader, everything
-else in Geist. The one accent colour (blue) marks the open essay and "You".
+else in Geist. The one accent colour (blue) marks the open essay.
 
 Every view has a link: `#essays/<id>`, `#projects`, `#projects/<id>` (scrolls to that project
 and highlights it), and `#about`.
@@ -40,5 +37,6 @@ Then open <http://localhost:4173>.
 - **Essays:** each is an `<article class="essay" id="essay-<id>">`, with a matching
   `<a class="pick" id="pick-<id>">` in the list. Set the dial with `style="--p:NN"` (0–100) and
   update the word next to it, in both places.
-- **Projects:** add an `<li class="row" id="proj-<id>">` to the right group. Essays link to it as
-  `#projects/<id>`, and its "For" line links back to the essays.
+- **Projects:** add an `<li class="row" id="proj-<id>">` to the right group; it can be linked as
+  `#projects/<id>`. The system parts list their foundations, and other projects' "For" lines link
+  back to the parts. Old links like `#essays/memory` now open the matching part under Projects.

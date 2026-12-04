@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    White page, one ink, hairline rules. Essays are set in Newsreader
    for reading; everything around them is Geist. The single accent
-   marks the person: the open essay in the list and "You" on the line.
+   marks the open essay in the list.
 ------------------------------------------------------------------- */
 
 :root {
@@ -53,17 +53,16 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- Header and tabs ---------- */
 
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
 .top {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-  gap: 1rem 3rem;
+  display: flex;
   padding-top: clamp(2rem, 5vw, 3.25rem);
   border-bottom: 1px solid var(--rule);
 }
-
-.id { padding-bottom: 1.25rem; }
-.name { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
-.name a { text-decoration: none; }
-.stance { margin: .2rem 0 0; color: var(--soft); font-size: .9375rem; }
 
 .tabs { display: flex; gap: 2rem; }
 .tab {
@@ -132,39 +131,6 @@ h1, h2, h3 { text-wrap: balance; }
   width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
 }
 
-.index__note { margin: 1rem 0 0; font-size: .8125rem; line-height: 1.5; color: var(--faint); }
-
-/* The five parts in order, ending at the person. */
-.flow {
-  position: relative;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  max-width: 36rem; margin: 0 0 3rem; padding: 0;
-  list-style: none;
-}
-.flow::before {
-  content: ""; position: absolute; top: 4.5px;
-  left: calc(100% / 12); right: calc(100% / 12);
-  height: 1px; background: var(--rule);
-}
-.flow a {
-  position: relative;
-  display: flex; flex-direction: column; align-items: center; gap: .55rem;
-  color: var(--faint); font-size: .75rem; line-height: 1.2; text-decoration: none;
-  transition: color .15s;
-}
-.flow__dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  border: 1px solid var(--faint); background: var(--bg);
-  transition: background-color .2s, border-color .2s;
-}
-.flow a:hover { color: var(--ink); }
-.flow a:hover .flow__dot { border-color: var(--ink); }
-.flow--all .flow__dot { border-color: var(--ink); background: var(--ink); }
-.flow--all a { color: var(--soft); }
-.flow a[aria-current] { color: var(--ink); font-weight: 500; }
-.flow a[aria-current] .flow__dot { border-color: var(--ink); background: var(--ink); }
-.flow li.flow__you .flow__dot { border-color: var(--accent); background: var(--accent); }
-
 .essay { max-width: 38rem; }
 .essay:focus { outline: none; }
 
@@ -179,30 +145,15 @@ h1, h2, h3 { text-wrap: balance; }
   margin: .9rem 0 2.25rem;
   font-size: .8125rem; color: var(--soft);
 }
-.status__part { margin-left: .4rem; padding-left: .8rem; border-left: 1px solid var(--rule); }
 
 .essay > p:not(.status) { margin: 0 0 1.1em; font-family: var(--serif); font-size: 1.25rem; line-height: 1.6; }
 .essay > p:not(.status) a { text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--faint); }
 .essay > p:not(.status) a:hover { text-decoration-color: var(--ink); }
 
-.found { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.found h3 { margin: 0 0 .5rem; font-size: .8125rem; font-weight: 500; color: var(--soft); }
-.found ul { margin: 0; padding: 0; list-style: none; }
-.found li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .35rem 0; }
-.found a { font-weight: 500; text-decoration: none; }
-.found a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.found li span { font-size: .8125rem; color: var(--faint); }
-
-.turn {
-  display: flex; justify-content: space-between; gap: 1.5rem;
-  margin-top: 3rem; padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-}
-.turn a { display: flex; flex-direction: column; max-width: 48%; font-weight: 500; line-height: 1.35; text-decoration: none; }
-.turn a span { margin-bottom: .15rem; font-size: .8125rem; font-weight: 400; color: var(--faint); }
-.turn a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.turn a:hover span { text-decoration: none; }
-.turn .turn__next { margin-left: auto; text-align: right; }
+.essay__found { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.essay__found p { margin: 0; font-size: .875rem; color: var(--faint); }
+.essay__found a { color: var(--soft); text-decoration: none; }
+.essay__found a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Projects ---------- */
 
@@ -215,20 +166,27 @@ h1, h2, h3 { text-wrap: balance; }
 .row {
   display: grid;
   grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) minmax(0, 11rem);
+  align-items: start;
   gap: .35rem 2.5rem;
   padding: 1.2rem 0 1.25rem;
   border-bottom: 1px solid var(--rule);
   scroll-margin: 6rem;
 }
 .row:focus { outline: none; }
-.row h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.row h3 { display: flex; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.row__n { flex: none; width: 1.4rem; font-weight: 400; color: var(--faint); font-variant-numeric: tabular-nums; }
 .row__body p { margin: 0; max-width: 58ch; font-size: .9375rem; line-height: 1.6; color: var(--soft); }
 .row__body .links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .55rem; font-size: .875rem; font-weight: 500; color: var(--ink); }
 .links a { text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--faint); }
 .links a:hover { text-decoration-color: var(--ink); }
+.row__body .row__found { margin-top: .55rem; font-size: .875rem; color: var(--faint); }
 .row__for { margin: 0; font-size: .8125rem; line-height: 1.75; color: var(--faint); text-align: right; }
-.row__for a { color: var(--soft); text-decoration: none; }
-.row__for a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.row__for a, .row__found a { color: var(--soft); text-decoration: none; }
+.row__for a:hover, .row__found a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.row__status {
+  display: flex; justify-content: flex-end; align-items: center; gap: .4rem;
+  margin: 0; font-size: .8125rem; line-height: 1.75; color: var(--soft);
+}
 
 .also { margin: 1.25rem 0 0; font-size: .875rem; color: var(--soft); }
 
@@ -319,20 +277,15 @@ h1, h2, h3 { text-wrap: balance; }
 
   .row { grid-template-columns: minmax(0, 1fr); }
   .row__for { text-align: left; }
+  .row__status { justify-content: flex-start; }
 
   .about { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 40rem) {
-  .top { flex-direction: column; align-items: stretch; gap: .25rem; }
-  .id { padding-bottom: 1rem; }
   .tabs { gap: 1.75rem; }
   .tab { padding-bottom: .9rem; }
-  .flow__label { display: none; }
-  .flow { margin-bottom: 2.25rem; }
   .essay > p:not(.status), .about__story > p { font-size: 1.1875rem; }
-  .turn { flex-direction: column; gap: 1rem; }
-  .turn a { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
