@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies. Served by GitHub
 One long page with a sticky list of sections on the left (shown on wide screens):
 
 - **About**: portrait, name, a two-sentence intro and links.
-- **Writing**: the essays, each with an illustration. Each essay has its own page in `essays/`.
+- **Writing**: the essays, each with a painting. Each essay has its own page in `essays/`.
 - **Questions**: *How do you build AI for humans?* set as a highlight, then the numbered questions
   inside it. Each question has its own page in `questions/` that explains it in detail.
 - **Projects**: built work and work coming next, as cards. Each card opens the project's own page in `projects/`.
@@ -29,7 +29,9 @@ essay or project page.
   beyond-screens).
 - `projects/<id>.html`: one page per project (fyj, autopilot, self-discovering, environments,
   company-brain).
-- `images/`: the essay illustrations (SVG).
+- `images/`: the portrait, and a painting for each essay and question (`art-<id>.webp`, plus a
+  `-thumb` for the lists). The paintings are public-domain works found on Unsplash, credited under
+  each one on its page.
 - `styles.css`: colours and fonts are in `:root` at the top.
 - `main.js`: side navigation and the old-link redirects.
 - `favicon.svg`

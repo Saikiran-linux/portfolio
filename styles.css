@@ -210,7 +210,7 @@ svg { flex: none; }
 .asks { margin-top: 3rem; border-top: 1px solid var(--line); counter-reset: ask; }
 .ask {
   position: relative;
-  display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 1.25rem; column-gap: 1rem;
+  display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 9rem; column-gap: 1.5rem;
   padding: 1.6rem 0 1.5rem;
   border-bottom: 1px solid var(--line);
   counter-increment: ask;
@@ -230,13 +230,13 @@ svg { flex: none; }
 .ask:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
 .ask h3 a:focus-visible { outline: none; }
 .ask p { grid-column: 2; margin-top: .5rem; font-size: 1.125rem; line-height: 1.5; color: var(--soft); }
-.ask__go {
-  grid-column: 3; grid-row: 1; align-self: center;
-  width: 1.1rem; height: 1.1rem;
-  color: var(--faint);
-  transition: transform .2s ease, color .2s;
+.ask__img {
+  grid-column: 3; grid-row: 1 / span 3; align-self: start;
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 4px;
+  transition: opacity .25s;
 }
-.ask:hover .ask__go { color: var(--accent); transform: translateX(3px); }
+.ask:hover .ask__img { opacity: .85; }
 .ask p.ask__date { margin-top: .6rem; font-size: .875rem; color: var(--faint); }
 
 /* ---------- Projects ---------- */
@@ -349,7 +349,14 @@ svg { flex: none; }
 .home-link:hover { color: var(--ink); }
 
 .essay { width: min(56.25rem, 100% - 2 * var(--gut)); margin: 0 auto; padding: 5.5rem 0 var(--sec); }
-.essay__img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 12px; }
+.art { margin: 0; }
+.art img {
+  width: 100%; height: auto; max-height: min(34rem, 72vh);
+  object-fit: contain; object-position: left center;
+}
+.art figcaption { margin-top: .75rem; font-size: .875rem; line-height: 1.4; color: var(--faint); }
+.art figcaption a { color: inherit; text-underline-offset: 3px; }
+.art figcaption a:hover { color: var(--ink); }
 
 .essay .meta { margin-top: 2rem; font-size: 1rem; }
 .essay .meta__mark { font-size: 1.2rem; }
@@ -402,7 +409,6 @@ svg { flex: none; }
 
 /* ---------- Question pages ---------- */
 
-.question .meta { margin-top: 0; }
 .question h1 {
   font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: clamp(2.6rem, 1.9rem + 2.4vw, 3.6rem); line-height: 1.05; letter-spacing: -.01em;
@@ -436,7 +442,7 @@ svg { flex: none; }
   .facts { gap: 2.5rem; }
 
   .big-ask { padding-left: 1.25rem; }
-  .ask { grid-template-columns: 2.25rem minmax(0, 1fr) 1rem; column-gap: .75rem; }
+  .ask { grid-template-columns: 2.25rem minmax(0, 1fr) 5rem; column-gap: .75rem; }
 
   .project__lede { font-size: 1.3rem; }
 
