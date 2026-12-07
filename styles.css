@@ -357,6 +357,7 @@ svg { flex: none; }
 }
 /* Keep the figure in frame where the centre crop would cut it */
 img[src*="art-context-loading"] { object-position: 50% 18%; }
+img[src*="art-context-renoir"] { object-position: 50% 72%; }
 .art figcaption { margin-top: .75rem; font-size: .875rem; line-height: 1.4; color: var(--faint); }
 .art figcaption a { color: inherit; text-underline-offset: 3px; }
 .art figcaption a:hover { color: var(--ink); }
