@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5f15dd17">
+  <link rel="stylesheet" href="styles.css?v=bd602667">
 </head>
 <body data-page="home">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -22,7 +22,6 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16 8m-7 0h7v7"/></symbol>
-    <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
   </svg>
 
   <a class="skip" href="#main">Skip to content</a>
@@ -45,9 +44,6 @@
       <img class="portrait" src="images/portrait.webp" alt="Sai Kiran" width="480" height="480">
       <div class="hero__text">
         <h1 id="name">Sai Kiran</h1>
-        <button class="read" type="button" data-read="about" hidden>
-          <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
-        </button>
         <p class="hero__intro">I build AI around people, not just around code and browsers. Here are the essays that set out the idea, and the projects that lay its foundations.</p>
         <ul class="circles">
           <li><a href="mailto:somasaikiranreddy98@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
@@ -60,7 +56,6 @@
     <!-- Writing -->
     <section class="section wrap" id="writing" aria-labelledby="writing-title">
       <h2 id="writing-title">Writing</h2>
-      <p class="lede">Essays on building AI around people.</p>
 
       <div class="posts">
         <article class="post">
@@ -86,9 +81,6 @@
     <!-- Questions -->
     <section class="section wrap" id="questions" aria-labelledby="questions-title">
       <h2 id="questions-title">Questions</h2>
-      <button class="read" type="button" data-read="questions" hidden>
-        <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
-      </button>
 
       <blockquote class="big-ask">
         <p>How do you build AI for humans?</p>
@@ -99,25 +91,25 @@
           <h3><a href="questions/llms-enough.html">Are LLMs enough?</a></h3>
           <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
           <p>Where things stood before LLMs, what they brought, and the questions today's AI can't answer yet.</p>
-          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+          <p class="ask__date"><time datetime="2026-12-07">Dec 7, 2026</time></p>
         </li>
         <li class="ask">
           <h3><a href="questions/beyond-llms.html">What is beyond LLMs and other turn-based models?</a></h3>
           <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
           <p>Models that don't wait for their turn: interaction models that stream, built on transformers and on other architectures.</p>
-          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+          <p class="ask__date"><time datetime="2026-12-07">Dec 7, 2026</time></p>
         </li>
         <li class="ask">
           <h3><a href="questions/context-loading.html">What does removing context loading from human–AI interfaces look like?</a></h3>
           <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
           <p>What if the interface never asked you to load context: no pasting, no re-explaining, no setup?</p>
-          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+          <p class="ask__date"><time datetime="2026-12-07">Dec 7, 2026</time></p>
         </li>
         <li class="ask">
           <h3><a href="questions/beyond-screens.html">What happens when intelligence moves beyond computer screens?</a></h3>
           <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
           <p>What happens when AI that needs no context loading becomes part of everyday life.</p>
-          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+          <p class="ask__date"><time datetime="2026-12-07">Dec 7, 2026</time></p>
         </li>
       </ol>
     </section>
@@ -171,9 +163,6 @@
     <!-- Bio -->
     <section class="section wrap" id="bio" aria-labelledby="bio-title">
       <h2 id="bio-title">Biography</h2>
-      <button class="read" type="button" data-read="bio-story" data-heading="Biography" hidden>
-        <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
-      </button>
       <div class="prose" id="bio-story">
         <p>I went looking for AI after watching JARVIS in Iron Man as a kid, and tried to build one out of if-else statements. It didn't work, but the idea stayed. Years later a conversation with ChatGPT convinced me the real thing was close, so I started again from the ground up.</p>
         <p>Here is where I've landed. The internet left us with more information than anyone can use, and AI's job is to filter it down to what matters for you. That only works if your context loads ambiently instead of being typed in every time, and if the AI can reach the things around you, digital and physical. Then it stops being another chatbot on your phone and starts to feel like a superpower.</p>
@@ -223,6 +212,6 @@
     </ul>
   </footer>
 
-  <script src="main.js?v=0d351bec" defer></script>
+  <script src="main.js?v=4f6a7c09" defer></script>
 </body>
 </html>

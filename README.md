@@ -16,8 +16,7 @@ One long page with a sticky list of sections on the left (shown on wide screens)
 - **Contact**: email, GitHub and X.
 
 The design is a warm paper page (`#f8f2ee`), black ink and one terracotta accent (`#c34109`).
-Headings are set in Instrument Serif, everything else in Hanken Grotesk. "Read aloud" buttons use
-the browser's built-in speech, and are hidden where it isn't available.
+Headings are set in Instrument Serif, everything else in Hanken Grotesk.
 
 Links from the old tabbed layout still work: `#essays/<id>` and `#projects/<id>` open the matching
 essay or project page.
@@ -32,7 +31,7 @@ essay or project page.
   company-brain).
 - `images/`: the essay illustrations (SVG).
 - `styles.css`: colours and fonts are in `:root` at the top.
-- `main.js`: side navigation, Read aloud, and the old-link redirects.
+- `main.js`: side navigation and the old-link redirects.
 - `favicon.svg`
 
 ## Publishing changes to CSS or JS

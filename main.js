@@ -1,5 +1,5 @@
-// Side navigation that follows the scroll, "Read aloud" buttons,
-// and redirects for links from the old tabbed layout.
+// Side navigation that follows the scroll, and redirects for links
+// from the old tabbed layout.
 
 (() => {
   "use strict";
@@ -64,67 +64,9 @@
     update();
   }
 
-  /* ---------- Read aloud ---------- */
-
-  function readAloud() {
-    const buttons = $$(".read");
-    const synth = window.speechSynthesis;
-    if (!buttons.length || !synth || typeof SpeechSynthesisUtterance === "undefined") return;
-
-    let active = null;
-
-    function set(btn, on) {
-      btn.setAttribute("aria-pressed", String(on));
-      btn.querySelector("span").textContent = on ? "Stop reading" : "Read aloud";
-    }
-
-    function stop() {
-      synth.cancel();
-      if (active) set(active, false);
-      active = null;
-    }
-
-    // Each heading, paragraph and list item is read as its own utterance:
-    // long single utterances get cut off in some browsers.
-    function blocks(root) {
-      return $$("h1, h2, h3, h4, p, li, dt, dd", root)
-        .filter((el) => !el.closest(".read, .no-read") && !el.querySelector("p, li"))
-        .map((el) => el.innerText.trim())
-        .filter(Boolean);
-    }
-
-    buttons.forEach((btn) => {
-      btn.hidden = false;
-      set(btn, false);
-      btn.addEventListener("click", () => {
-        const wasPlaying = active === btn;
-        stop();
-        if (wasPlaying) return;
-
-        const root = document.getElementById(btn.dataset.read);
-        const heading = btn.dataset.heading ? [btn.dataset.heading] : [];
-        const parts = heading.concat(blocks(root));
-        if (!parts.length) return;
-
-        active = btn;
-        set(btn, true);
-        parts.forEach((text, i) => {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = document.documentElement.lang || "en";
-          if (i === parts.length - 1) u.onend = () => { if (active === btn) stop(); };
-          u.onerror = () => { if (active === btn) stop(); };
-          synth.speak(u);
-        });
-      });
-    });
-
-    window.addEventListener("pagehide", stop);
-  }
-
   if (document.body.dataset.page === "home") {
     legacy();
     window.addEventListener("hashchange", legacy);
   }
   sideNav();
-  readAloud();
 })();
