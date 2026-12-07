@@ -32,6 +32,13 @@ essay or project page.
 - `main.js`: side navigation, Read aloud, and the old-link redirects.
 - `favicon.svg`
 
+## Publishing changes to CSS or JS
+
+GitHub Pages lets browsers reuse a downloaded file for 10 minutes. Every page therefore links
+`styles.css?v=…` and `main.js?v=…`. After editing either file, change its `?v=` value in all pages
+(any new value works, e.g. the date), so visitors get the new file with the new HTML instead of
+an old cached copy.
+
 ## Run locally
 
 ```bash
