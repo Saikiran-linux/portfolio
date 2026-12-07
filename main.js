@@ -1,137 +1,136 @@
-// Tabs (Essays, Projects, About) and the essay reader.
-// Routes live in the hash:  #essays/<id>  #projects  #projects/<id>  #about
+// Side navigation that follows the scroll, "Read aloud" buttons,
+// and redirects for links from the old tabbed layout.
 
 (() => {
   "use strict";
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const smooth = () => (reduce.matches ? "auto" : "smooth");
-  const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  const TABS = ["essays", "projects", "about"];
-  const ESSAYS = ["future", "context"];
-  // These used to be essays; their old links now open them under Projects.
-  const MOVED = ["realtime", "memory", "verify", "interaction"];
+  /* ---------- Old links (#essays/<id>, #projects/<id>) ---------- */
 
-  const byId = (prefix) => (id) => document.getElementById(prefix + id);
-  const tab = byId("tab-");
-  const panel = byId("panel-");
-  const pick = byId("pick-");
-  const essay = byId("essay-");
+  const ESSAYS = { future: "essays/future.html", context: "essays/context.html" };
 
-  const top = $(".top");
-  const tabsBar = $(".tabs");
-  const pickList = $(".index__list");
-
-  const state = { tab: null, essay: "future" };
-
-  function enter(el) {
-    if (reduce.matches) return;
-    el.classList.remove("enter");
-    void el.offsetWidth;
-    el.classList.add("enter");
-  }
-
-  function showTab(id, animate) {
-    const changed = id !== state.tab;
-    TABS.forEach((t) => {
-      const on = t === id;
-      tab(t).setAttribute("aria-selected", String(on));
-      tab(t).tabIndex = on ? 0 : -1;
-      panel(t).hidden = !on;
-    });
-    state.tab = id;
-    if (changed && animate) enter(panel(id));
-  }
-
-  function showEssay(id, animate) {
-    if (!ESSAYS.includes(id)) id = "future";
-    const changed = id !== state.essay;
-    ESSAYS.forEach((e) => {
-      const on = e === id;
-      pick(e).setAttribute("aria-selected", String(on));
-      pick(e).tabIndex = on ? 0 : -1;
-      essay(e).hidden = !on;
-    });
-    state.essay = id;
-    if (changed && animate) enter(essay(id));
-
-    // On narrow screens the list scrolls sideways: keep the open essay in view.
-    if (pickList.scrollWidth > pickList.clientWidth) {
-      const p = pick(id);
-      const left = p.offsetLeft - pickList.offsetLeft - (pickList.clientWidth - p.offsetWidth) / 2;
-      pickList.scrollTo({ left, behavior: animate ? smooth() : "auto" });
-    }
-  }
-
-  // Arriving from an essay: point at the project it named.
-  function spotlight(id) {
-    const el = document.getElementById("proj-" + id);
-    if (!el) return;
-    el.scrollIntoView({ block: "center", behavior: smooth() });
+  function spotlight(el) {
+    el.scrollIntoView({ block: "center", behavior: reduce.matches ? "auto" : "smooth" });
     el.classList.remove("flash");
     void el.offsetWidth;
     el.classList.add("flash");
     el.focus({ preventScroll: true });
   }
 
-  // After a switch, bring the tabs back into view if the reader had scrolled past them.
-  function settle() {
-    const bottom = top.getBoundingClientRect().bottom;
-    if (bottom < 0) window.scrollTo({ top: window.scrollY + bottom - 16, behavior: smooth() });
-  }
+  function legacy() {
+    const [head, sub] = decodeURIComponent(location.hash.slice(1)).split("/");
+    if (head !== "essays" && head !== "projects") return;
 
-  function route(fromUser) {
-    let [head, sub] = decodeURIComponent(location.hash.slice(1)).split("/");
-    const before = state.tab + "/" + state.essay;
-
-    if (head === "essays" && MOVED.includes(sub)) {
-      head = "projects";
-      history.replaceState(null, "", "#projects/" + sub);
-    } else if (head === "projects" && ESSAYS.includes(sub)) {
-      head = "essays";
-      history.replaceState(null, "", "#essays/" + sub);
+    if (ESSAYS[sub]) {
+      location.replace(ESSAYS[sub]);
+      return;
     }
-
-    if (head === "projects" || head === "about") {
-      showTab(head, fromUser);
-      if (head === "projects" && sub) return spotlight(sub);
+    const target = sub && document.getElementById("proj-" + sub);
+    if (target) {
+      history.replaceState(null, "", "#" + target.id);
+      spotlight(target);
     } else {
-      showTab("essays", fromUser);
-      showEssay(sub || (head === "essays" ? state.essay : "future"), fromUser);
+      const section = document.getElementById(head === "essays" ? "writing" : "projects");
+      history.replaceState(null, "", "#" + section.id);
+      section.scrollIntoView();
+    }
+  }
+
+  /* ---------- Side navigation ---------- */
+
+  function sideNav() {
+    const links = $$(".sidenav a");
+    if (!links.length) return;
+    const sections = links.map((a) => document.querySelector(a.hash));
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const line = window.innerHeight * 0.4;
+      let current = 0;
+      sections.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= line) current = i;
+      });
+      // At the very bottom, the last section is the one being read.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections.length - 1;
+      }
+      links.forEach((a, i) => {
+        if (i === current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
     }
 
-    if (fromUser && before !== state.tab + "/" + state.essay) settle();
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
-  // Arrow keys move between tabs and Space opens one, as tablists should.
-  function roving(list, keys) {
-    list.addEventListener("keydown", (e) => {
-      const items = $$('[role="tab"]', list);
-      const i = items.indexOf(document.activeElement);
-      if (i < 0) return;
-      if (e.key === " ") {
-        e.preventDefault();
-        items[i].click();
-        return;
-      }
-      const n = items.length;
-      let j = null;
-      if (keys.next.includes(e.key)) j = i + 1;
-      else if (keys.prev.includes(e.key)) j = i - 1;
-      else if (e.key === "Home") j = 0;
-      else if (e.key === "End") j = n - 1;
-      if (j === null) return;
-      e.preventDefault();
-      const next = items[(j + n) % n];
-      next.focus();
-      next.click();
+  /* ---------- Read aloud ---------- */
+
+  function readAloud() {
+    const buttons = $$(".read");
+    const synth = window.speechSynthesis;
+    if (!buttons.length || !synth || typeof SpeechSynthesisUtterance === "undefined") return;
+
+    let active = null;
+
+    function set(btn, on) {
+      btn.setAttribute("aria-pressed", String(on));
+      btn.querySelector("span").textContent = on ? "Stop reading" : "Read aloud";
+    }
+
+    function stop() {
+      synth.cancel();
+      if (active) set(active, false);
+      active = null;
+    }
+
+    // Each heading, paragraph and list item is read as its own utterance:
+    // long single utterances get cut off in some browsers.
+    function blocks(root) {
+      return $$("h1, h2, h3, h4, p, li, dt, dd", root)
+        .filter((el) => !el.closest(".read, .no-read") && !el.querySelector("p, li"))
+        .map((el) => el.innerText.trim())
+        .filter(Boolean);
+    }
+
+    buttons.forEach((btn) => {
+      btn.hidden = false;
+      set(btn, false);
+      btn.addEventListener("click", () => {
+        const wasPlaying = active === btn;
+        stop();
+        if (wasPlaying) return;
+
+        const root = document.getElementById(btn.dataset.read);
+        const heading = btn.dataset.heading ? [btn.dataset.heading] : [];
+        const parts = heading.concat(blocks(root));
+        if (!parts.length) return;
+
+        active = btn;
+        set(btn, true);
+        parts.forEach((text, i) => {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = document.documentElement.lang || "en";
+          if (i === parts.length - 1) u.onend = () => { if (active === btn) stop(); };
+          u.onerror = () => { if (active === btn) stop(); };
+          synth.speak(u);
+        });
+      });
     });
-  }
-  roving(tabsBar, { next: ["ArrowRight"], prev: ["ArrowLeft"] });
-  roving(pickList, { next: ["ArrowDown", "ArrowRight"], prev: ["ArrowUp", "ArrowLeft"] });
 
-  window.addEventListener("hashchange", () => route(true));
-  route(false);
+    window.addEventListener("pagehide", stop);
+  }
+
+  if (document.body.dataset.page === "home") {
+    legacy();
+    window.addEventListener("hashchange", legacy);
+  }
+  sideNav();
+  readAloud();
 })();

@@ -5,23 +5,30 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies. Served by GitHub
 
 ## Layout
 
-Three tabs:
+One long page with a sticky list of sections on the left (shown on wide screens):
 
-- **Essays** (the landing tab) opens on *A future with AI*; the list on the right switches to *Removing context loading from AI–human interfaces* and any essays added later.
-- **Projects** starts with the parts of the system (real-time, memory, verification, interaction), then built work and planned work.
-- **About** has the background, the learning path and the toolkit.
+- **About**: portrait, name, a two-sentence intro and links.
+- **Writing**: the essays, each with an illustration. Each essay has its own page in `essays/`.
+- **Questions**: the two questions under everything.
+- **System**: real-time, memory, verification and interaction, in the order information moves through them.
+- **Projects**: built work and work coming next, as cards.
+- **Bio**: the background, the learning path and the toolkit.
+- **Contact**: email, GitHub and X.
 
-The design is a white page, one ink and hairline rules. Essays are set in Newsreader, everything
-else in Geist. The one accent colour (blue) marks the open essay.
+The design is a warm paper page (`#f8f2ee`), black ink and one terracotta accent (`#c34109`).
+Headings are set in Instrument Serif, everything else in Hanken Grotesk. "Read aloud" buttons use
+the browser's built-in speech, and are hidden where it isn't available.
 
-Every view has a link: `#essays/<id>`, `#projects`, `#projects/<id>` (scrolls to that project
-and highlights it), and `#about`.
+Links from the old tabbed layout still work: `#essays/<id>` opens the essay page, and
+`#projects/<id>` scrolls to that project and highlights it.
 
 ## Files
 
-- `index.html`: all content.
+- `index.html`: the main page.
+- `essays/future.html`, `essays/context.html`: one page per essay.
+- `images/`: the essay illustrations (SVG).
 - `styles.css`: colours and fonts are in `:root` at the top.
-- `main.js`: tabs and essay switching. No animation beyond a short fade when switching.
+- `main.js`: side navigation, Read aloud, and the old-link redirects.
 - `favicon.svg`
 
 ## Run locally
@@ -34,7 +41,9 @@ Then open <http://localhost:4173>.
 
 ## Edit content
 
-- **Essays:** each is an `<article class="essay" id="essay-<id>">`, with a matching
-  `<a class="pick" id="pick-<id>">` in the list.
-- **Projects:** add an `<li class="row" id="proj-<id>">` to the right group; it can be linked as
-  `#projects/<id>`. Old links like `#essays/memory` now open the matching part under Projects.
+- **Photo:** replace `<div class="portrait" aria-hidden="true">SK</div>` in `index.html` with
+  `<img class="portrait" src="images/photo.jpg" alt="Sai Kiran">` and add the photo.
+- **Essays:** copy an essay page in `essays/`, then add an `<article class="post">` for it under
+  Writing in `index.html`, and add it to `ESSAYS` in `main.js` if it needs an old-style link.
+- **Projects:** add an `<article class="card" id="proj-<id>">` to the right group; it can be linked
+  as `#projects/<id>`.

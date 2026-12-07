@@ -8,161 +8,176 @@
   <meta property="og:title" content="Sai Kiran">
   <meta property="og:description" content="AI built around people, not just around code and browsers.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f2ee">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 6h17v12h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16 8m-7 0h7v7"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top wrap">
-    <h1 class="sr-only">Sai Kiran</h1>
-    <div class="tabs" role="tablist" aria-label="Sections">
-      <a class="tab" role="tab" id="tab-essays" href="#essays" aria-controls="panel-essays" aria-selected="true">Essays</a>
-      <a class="tab" role="tab" id="tab-projects" href="#projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">Projects</a>
-      <a class="tab" role="tab" id="tab-about" href="#about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About</a>
-    </div>
-  </header>
+  <nav class="sidenav" aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="#system">System</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#bio">Bio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-  <main class="main wrap" id="main">
+  <main id="main">
 
-    <!-- Essays -->
-    <section class="panel essays" id="panel-essays" role="tabpanel" aria-labelledby="tab-essays">
-
-      <div class="index">
-        <div class="index__list" role="tablist" aria-orientation="vertical" aria-label="Essays">
-          <a class="pick" role="tab" id="pick-future" href="#essays/future" aria-controls="essay-future" aria-selected="true">
-            <span class="pick__n" aria-hidden="true"></span>
-            <span class="pick__title">A future with AI</span>
-          </a>
-          <a class="pick" role="tab" id="pick-context" href="#essays/context" aria-controls="essay-context" aria-selected="false" tabindex="-1">
-            <span class="pick__n" aria-hidden="true"></span>
-            <span class="pick__title">Removing context loading from AI–human interfaces</span>
-          </a>
-        </div>
+    <!-- About -->
+    <section class="hero wrap" id="about" aria-labelledby="name">
+      <!-- To use a photo instead: <img class="portrait" src="images/photo.jpg" alt="Sai Kiran"> -->
+      <div class="portrait" aria-hidden="true">SK</div>
+      <div class="hero__text">
+        <h1 id="name">Sai Kiran</h1>
+        <button class="read" type="button" data-read="about" hidden>
+          <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
+        </button>
+        <p class="hero__intro">I build AI around people, not just around code and browsers. Here are the essays that set out the idea, and the projects that lay its foundations.</p>
+        <ul class="circles">
+          <li><a href="mailto:somasaikiranreddy98@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+          <li><a href="https://github.com/Saikiran-linux" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+          <li><a href="https://x.com/kirrr_reddy" aria-label="X"><svg><use href="#i-x"/></svg></a></li>
+        </ul>
       </div>
+    </section>
 
-      <div class="reader">
-        <article class="essay" id="essay-future" role="tabpanel" aria-labelledby="pick-future" tabindex="0">
-          <h2>A future with AI</h2>
-          <p>Today we reach intelligence through a chat box or a code editor, interfaces inherited from ordinary computing, so most people assume that's all it's for.</p>
-          <p>Built around a person instead, starting with glasses, earbuds and a ring, it becomes one layer that serves every part of life, the way electricity ended up powering far more than factories. It should already know your context, and reach into the physical world as easily as the digital one.</p>
-          <p>Getting there takes five things: real-time systems, interfaces that don't need context loaded into them, continuous memory, verification, and new interaction models. Context loading gets its own essay; the rest are <a href="#projects">projects</a>, alongside the work that lays their foundations.</p>
+    <!-- Writing -->
+    <section class="section wrap" id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing</h2>
+      <p class="lede">Essays on building AI around people.</p>
+
+      <div class="posts">
+        <article class="post">
+          <img class="post__img" src="images/future.svg" alt="" width="1200" height="630">
+          <div class="post__body">
+            <p class="meta"><span class="meta__mark">Essay</span><span>1 min read</span></p>
+            <h3><a href="essays/future.html">A future with AI</a></h3>
+            <p>Today we reach intelligence through a chat box or a code editor, interfaces inherited from ordinary computing, so most people assume that's all it's for.</p>
+          </div>
         </article>
 
-        <article class="essay" id="essay-context" role="tabpanel" aria-labelledby="pick-context" tabindex="0" hidden>
-          <h2>Removing context loading from AI–human interfaces</h2>
-          <p>The interface never asks you to load context: no pasting, no re-explaining, no setup. Observing through cameras and sensors gets there, and runs straight into privacy. Keeping intelligence on the device answers that, but the most capable models still live in the cloud.</p>
-          <div class="essay__found">
-            <p>Foundations: <a href="#projects/fyj">fyj</a>, <a href="#projects/company-brain">Company brain</a></p>
+        <article class="post">
+          <img class="post__img" src="images/context.svg" alt="" width="1200" height="630">
+          <div class="post__body">
+            <p class="meta"><span class="meta__mark">Essay</span><span>1 min read</span></p>
+            <h3><a href="essays/context.html">Removing context loading from AI–human interfaces</a></h3>
+            <p>The interface never asks you to load context: no pasting, no re-explaining, no setup.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="panel projects" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
-
-      <div class="asks">
-        <h2>Two questions sit under everything I work on</h2>
-        <ol>
-          <li>How do you build AI for humans?</li>
-          <li>How do you load context ambiently?</li>
-        </ol>
-      </div>
-
-      <section class="group" aria-labelledby="g-system">
-        <h2 id="g-system">The system, in the order information moves through it</h2>
-        <ol class="rows">
-          <li class="row" id="proj-realtime" tabindex="-1">
-            <h3><span class="row__n">1</span>Real-time systems</h3>
-            <div class="row__body">
-              <p>The system runs on live streams instead of prompts: the web, sensors, and the events of your own life, all connected. Recognizing people is a must-have.</p>
-            </div>
-          </li>
-          <li class="row" id="proj-memory" tabindex="-1">
-            <h3><span class="row__n">2</span>Continuous memory machines</h3>
-            <div class="row__body">
-              <p>Memory that keeps building as you live instead of starting over with every conversation, so context that has been loaded once stays loaded.</p>
-            </div>
-          </li>
-          <li class="row" id="proj-verify" tabindex="-1">
-            <h3><span class="row__n">3</span>Verifiers and evals</h3>
-            <div class="row__body">
-              <p>Before a system acts on your behalf, something has to check that it got it right. Verifiers and evals are how it earns the trust to act without asking.</p>
-            </div>
-          </li>
-          <li class="row" id="proj-interaction" tabindex="-1">
-            <h3><span class="row__n">4</span>Interaction models</h3>
-            <div class="row__body">
-              <p>How a person and an AI work together once the chat box stops being the only way in: through glasses, earbuds, a ring, and the spaces around you.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="group" aria-labelledby="g-built">
-        <h2 id="g-built">Built</h2>
-        <ul class="rows">
-          <li class="row" id="proj-fyj" tabindex="-1">
-            <h3>fyj</h3>
-            <div class="row__body">
-              <p>Reads the job boards of 2,500 companies twice a day and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.</p>
-              <p class="links">
-                <a href="https://fyj-console.vercel.app">Console</a>
-                <a href="https://fyj-scanner.vercel.app">Scanner</a>
-                <a href="https://github.com/Saikiran-linux/fyj">Source</a>
-              </p>
-            </div>
-          </li>
-          <li class="row" id="proj-autopilot" tabindex="-1">
-            <h3>AI-GP autopilot</h3>
-            <div class="row__body">
-              <p>Flies a racing drone through gates in a simulator from a camera and an IMU alone, with zero human input, on a flight controller written from scratch. Perception to action, in real time.</p>
-            </div>
-          </li>
-          <li class="row" id="proj-self-discovering" tabindex="-1">
-            <h3>Self-discovering agent</h3>
-            <div class="row__body">
-              <p>A model that composes its own reasoning structure for each task before solving it.</p>
-              <p class="links"><a href="https://github.com/Saikiran-linux/self_discover_agent">Source</a></p>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <section class="group" aria-labelledby="g-next">
-        <h2 id="g-next">Building next</h2>
-        <ul class="rows">
-          <li class="row" id="proj-environments" tabindex="-1">
-            <h3>Intelligent environments</h3>
-            <div class="row__body">
-              <p>A demo where an AI observes a home and takes actions in it. AI shouldn't live only in digital spaces. It has to see and act in physical ones too.</p>
-            </div>
-          </li>
-          <li class="row" id="proj-company-brain" tabindex="-1">
-            <h3>Company brain</h3>
-            <div class="row__body">
-              <p>A knowledge base a company actually thinks with: anyone can ask about anything that has happened or is happening, in the spirit of what Stripe and Cerebras built for themselves.</p>
-            </div>
-          </li>
-        </ul>
-      </section>
+    <!-- Questions -->
+    <section class="section wrap" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Two questions sit under everything I work on</h2>
+      <button class="read" type="button" data-read="questions" hidden>
+        <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
+      </button>
+      <ol class="asks">
+        <li>How do you build AI for humans?</li>
+        <li>How do you load context ambiently?</li>
+      </ol>
     </section>
 
-    <!-- About -->
-    <section class="panel about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
-      <div class="about__story">
+    <!-- System -->
+    <section class="section wrap" id="system" aria-labelledby="system-title">
+      <h2 id="system-title">The system</h2>
+      <p class="lede">In the order information moves through it.</p>
+
+      <ol class="parts">
+        <li class="part" id="proj-realtime" tabindex="-1">
+          <h3>Real-time systems</h3>
+          <p>The system runs on live streams instead of prompts: the web, sensors, and the events of your own life, all connected. Recognizing people is a must-have.</p>
+        </li>
+        <li class="part" id="proj-memory" tabindex="-1">
+          <h3>Continuous memory machines</h3>
+          <p>Memory that keeps building as you live instead of starting over with every conversation, so context that has been loaded once stays loaded.</p>
+        </li>
+        <li class="part" id="proj-verify" tabindex="-1">
+          <h3>Verifiers and evals</h3>
+          <p>Before a system acts on your behalf, something has to check that it got it right. Verifiers and evals are how it earns the trust to act without asking.</p>
+        </li>
+        <li class="part" id="proj-interaction" tabindex="-1">
+          <h3>Interaction models</h3>
+          <p>How a person and an AI work together once the chat box stops being the only way in: through glasses, earbuds, a ring, and the spaces around you.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Projects -->
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="lede">What I've built, and what I'm building next.</p>
+
+      <h3 class="group">Built</h3>
+      <div class="cards">
+        <article class="card" id="proj-fyj" tabindex="-1">
+          <h4>fyj</h4>
+          <p>Reads the job boards of 2,500 companies twice a day and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.</p>
+          <ul class="tags">
+            <li><a href="https://fyj-console.vercel.app">Console<svg><use href="#i-out"/></svg></a></li>
+            <li><a href="https://fyj-scanner.vercel.app">Scanner<svg><use href="#i-out"/></svg></a></li>
+            <li><a href="https://github.com/Saikiran-linux/fyj">Source<svg><use href="#i-out"/></svg></a></li>
+          </ul>
+        </article>
+        <article class="card" id="proj-autopilot" tabindex="-1">
+          <h4>AI-GP autopilot</h4>
+          <p>Flies a racing drone through gates in a simulator from a camera and an IMU alone, with zero human input, on a flight controller written from scratch. Perception to action, in real time.</p>
+        </article>
+        <article class="card" id="proj-self-discovering" tabindex="-1">
+          <h4>Self-discovering agent</h4>
+          <p>A model that composes its own reasoning structure for each task before solving it.</p>
+          <ul class="tags">
+            <li><a href="https://github.com/Saikiran-linux/self_discover_agent">Source<svg><use href="#i-out"/></svg></a></li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="group">Building next</h3>
+      <div class="cards">
+        <article class="card" id="proj-environments" tabindex="-1">
+          <h4>Intelligent environments</h4>
+          <p>A demo where an AI observes a home and takes actions in it. AI shouldn't live only in digital spaces. It has to see and act in physical ones too.</p>
+        </article>
+        <article class="card" id="proj-company-brain" tabindex="-1">
+          <h4>Company brain</h4>
+          <p>A knowledge base a company actually thinks with: anyone can ask about anything that has happened or is happening, in the spirit of what Stripe and Cerebras built for themselves.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bio -->
+    <section class="section wrap" id="bio" aria-labelledby="bio-title">
+      <h2 id="bio-title">Biography</h2>
+      <button class="read" type="button" data-read="bio-story" data-heading="Biography" hidden>
+        <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
+      </button>
+      <div class="prose" id="bio-story">
         <p>I went looking for AI after watching JARVIS in Iron Man as a kid, and tried to build one out of if-else statements. It didn't work, but the idea stayed. Years later a conversation with ChatGPT convinced me the real thing was close, so I started again from the ground up.</p>
         <p>Here is where I've landed. The internet left us with more information than anyone can use, and AI's job is to filter it down to what matters for you. That only works if your context loads ambiently instead of being typed in every time, and if the AI can reach the things around you, digital and physical. Then it stops being another chatbot on your phone and starts to feel like a superpower.</p>
       </div>
 
-      <aside class="about__side">
+      <div class="facts">
         <section aria-labelledby="learned-title">
-          <h2 id="learned-title">How I learned it, in order</h2>
+          <h3 id="learned-title">How I learned it, in order</h3>
           <ol class="path">
             <li>Neural networks</li>
             <li>Neural probabilistic language models</li>
@@ -172,27 +187,36 @@
             <li>Reinforcement learning</li>
           </ol>
         </section>
-
         <section aria-labelledby="toolkit-title">
-          <h2 id="toolkit-title">Toolkit</h2>
+          <h3 id="toolkit-title">Toolkit</h3>
           <dl class="toolkit">
             <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript</dd></div>
             <div><dt>AI</dt><dd>LLM applications, agents, LangGraph, MCP, fine-tuning</dd></div>
             <div><dt>Product</dt><dd>Next.js, React, Node, Vercel</dd></div>
           </dl>
         </section>
-      </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p class="lede">Always happy to talk about anything being built. Email is the best way to reach me.</p>
+      <ul class="pills">
+        <li><a class="pill" href="mailto:somasaikiranreddy98@gmail.com">Email<svg><use href="#i-arrow"/></svg></a></li>
+        <li><a class="pill" href="https://github.com/Saikiran-linux">GitHub<svg><use href="#i-arrow"/></svg></a></li>
+        <li><a class="pill" href="https://x.com/kirrr_reddy">X<svg><use href="#i-arrow"/></svg></a></li>
+      </ul>
     </section>
   </main>
 
-  <footer class="foot wrap" id="contact">
-    <p>Always happy to talk about anything being built. Email is the best way to reach me.</p>
-    <ul class="foot__links">
-      <li><a href="mailto:somasaikiranreddy98@gmail.com">Email</a></li>
-      <li><a href="https://github.com/Saikiran-linux">GitHub</a></li>
-      <li><a href="https://x.com/kirrr_reddy">X</a></li>
+  <footer class="foot">
+    <p>Sai Kiran © 2026</p>
+    <ul class="foot__icons">
+      <li><a href="mailto:somasaikiranreddy98@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+      <li><a href="https://github.com/Saikiran-linux" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+      <li><a href="https://x.com/kirrr_reddy" aria-label="X"><svg><use href="#i-x"/></svg></a></li>
     </ul>
-    <p class="foot__c">© 2026 Sai Kiran</p>
   </footer>
 
   <script src="main.js" defer></script>

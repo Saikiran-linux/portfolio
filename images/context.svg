@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <!-- Removing context loading: typed-in context fades out, ambient context takes over. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1e7dd"/>
+      <stop offset="1" stop-color="#e2d0c0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="850" cy="315" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3b394" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f3b394" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="fadeRight" x1="110" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="lines"><rect width="1200" height="630" fill="url(#fadeRight)"/></mask>
+
+    <radialGradient id="field" cx="850" cy="315" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="dots"><rect width="1200" height="630" fill="url(#field)"/></mask>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse" x="6" y="7">
+      <circle cx="14" cy="14" r="2.3" fill="#c34109"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Context typed in by hand -->
+  <g fill="#1c1c1c" fill-opacity=".62" mask="url(#lines)">
+    <rect x="120" y="148" width="150" height="11" rx="5.5"/><rect x="284" y="148" width="250" height="11" rx="5.5"/>
+    <rect x="120" y="184" width="230" height="11" rx="5.5"/><rect x="364" y="184" width="130" height="11" rx="5.5"/>
+    <rect x="120" y="220" width="96" height="11" rx="5.5"/><rect x="230" y="220" width="330" height="11" rx="5.5"/>
+    <rect x="120" y="256" width="270" height="11" rx="5.5"/><rect x="404" y="256" width="70" height="11" rx="5.5"/>
+    <rect x="120" y="292" width="180" height="11" rx="5.5"/><rect x="314" y="292" width="210" height="11" rx="5.5"/>
+    <rect x="120" y="328" width="320" height="11" rx="5.5"/><rect x="454" y="328" width="110" height="11" rx="5.5"/>
+    <rect x="120" y="364" width="140" height="11" rx="5.5"/><rect x="274" y="364" width="170" height="11" rx="5.5"/>
+    <rect x="120" y="400" width="250" height="11" rx="5.5"/><rect x="384" y="400" width="150" height="11" rx="5.5"/>
+    <rect x="120" y="436" width="110" height="11" rx="5.5"/><rect x="244" y="436" width="230" height="11" rx="5.5"/>
+    <rect x="120" y="472" width="200" height="11" rx="5.5"/>
+  </g>
+
+  <!-- Context sensed from around you -->
+  <rect x="480" width="720" height="630" fill="url(#grid)" mask="url(#dots)"/>
+  <circle cx="850" cy="315" r="13" fill="#1c1c1c"/>
+</svg>
