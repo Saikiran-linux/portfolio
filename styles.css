@@ -351,9 +351,12 @@ svg { flex: none; }
 .essay { width: min(56.25rem, 100% - 2 * var(--gut)); margin: 0 auto; padding: 5.5rem 0 var(--sec); }
 .art { margin: 0; }
 .art img {
-  width: 100%; height: auto; max-height: min(34rem, 72vh);
-  object-fit: contain; object-position: left center;
+  width: 100%; height: auto; aspect-ratio: 2 / 1;
+  object-fit: cover; object-position: center;
+  border-radius: 12px;
 }
+/* Keep the figure in frame where the centre crop would cut it */
+img[src*="art-context-loading"] { object-position: 50% 18%; }
 .art figcaption { margin-top: .75rem; font-size: .875rem; line-height: 1.4; color: var(--faint); }
 .art figcaption a { color: inherit; text-underline-offset: 3px; }
 .art figcaption a:hover { color: var(--ink); }
