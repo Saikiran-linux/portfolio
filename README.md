@@ -24,7 +24,7 @@ essay or project page.
 ## Files
 
 - `index.html`: the main page.
-- `essays/future.html`, `essays/context.html`: one page per essay.
+- `essays/life-beyond-agi.html`, `essays/future.html`, `essays/context.html`: one page per essay.
 - `questions/<id>.html`: one page per question (llms-enough, beyond-llms, context-loading,
   beyond-screens).
 - `projects/<id>.html`: one page per project (fyj, autopilot, self-discovering, environments,
