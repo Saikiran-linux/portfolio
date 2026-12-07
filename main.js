@@ -4,38 +4,31 @@
 (() => {
   "use strict";
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---------- Old links (#essays/<id>, #projects/<id>) ---------- */
+  /* ---------- Old links (#essays/<id>, #projects/<id>) open the matching page ---------- */
 
-  const ESSAYS = { future: "essays/future.html", context: "essays/context.html" };
-
-  function spotlight(el) {
-    el.scrollIntoView({ block: "center", behavior: reduce.matches ? "auto" : "smooth" });
-    el.classList.remove("flash");
-    void el.offsetWidth;
-    el.classList.add("flash");
-    el.focus({ preventScroll: true });
-  }
+  const PAGES = {
+    future: "essays/future.html",
+    context: "essays/context.html",
+    fyj: "projects/fyj.html",
+    autopilot: "projects/autopilot.html",
+    "self-discovering": "projects/self-discovering.html",
+    environments: "projects/environments.html",
+    "company-brain": "projects/company-brain.html",
+  };
 
   function legacy() {
     const [head, sub] = decodeURIComponent(location.hash.slice(1)).split("/");
     if (head !== "essays" && head !== "projects") return;
 
-    if (ESSAYS[sub]) {
-      location.replace(ESSAYS[sub]);
+    if (PAGES[sub]) {
+      location.replace(PAGES[sub]);
       return;
     }
-    const target = sub && document.getElementById("proj-" + sub);
-    if (target) {
-      history.replaceState(null, "", "#" + target.id);
-      spotlight(target);
-    } else {
-      const section = document.getElementById(head === "essays" ? "writing" : "projects");
-      history.replaceState(null, "", "#" + section.id);
-      section.scrollIntoView();
-    }
+    const section = document.getElementById(head === "essays" ? "writing" : "projects");
+    history.replaceState(null, "", "#" + section.id);
+    section.scrollIntoView();
   }
 
   /* ---------- Side navigation ---------- */
@@ -49,16 +42,17 @@
     function update() {
       ticking = false;
       const line = window.innerHeight * 0.4;
-      let current = 0;
-      sections.forEach((s, i) => {
-        if (s.getBoundingClientRect().top <= line) current = i;
+      let current = sections[0];
+      sections.forEach((s) => {
+        if (s.getBoundingClientRect().top <= line) current = s;
       });
       // At the very bottom, the last section is the one being read.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-        current = sections.length - 1;
+        current = sections[sections.length - 1];
       }
-      links.forEach((a, i) => {
-        if (i === current) a.setAttribute("aria-current", "true");
+      const active = links[sections.indexOf(current)];
+      links.forEach((a) => {
+        if (a === active) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
     }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fyj — Sai Kiran</title>
+  <meta name="description" content="Reads the job boards of 2,500 companies every six hours and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.">
+  <meta property="og:title" content="fyj">
+  <meta property="og:description" content="Reads the job boards of 2,500 companies every six hours and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#f8f2ee">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="project">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 6h17v12h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16 8m-7 0h7v7"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <a class="home-link" href="../#projects"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Home</a>
+
+  <main id="main">
+    <article class="essay project" id="project">
+      <p class="meta no-read"><span>Project · Built</span><span class="meta__mark">Sai Kiran</span></p>
+      <h1>fyj</h1>
+      <button class="read" type="button" data-read="project" hidden>
+        <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
+      </button>
+      <p class="project__lede">Reads the job boards of 2,500 companies every six hours and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.</p>
+      <ul class="pills no-read">
+        <li><a class="pill" href="https://fyj-console.vercel.app">Console<svg><use href="#i-arrow"/></svg></a></li>
+        <li><a class="pill" href="https://fyj-scanner.vercel.app">Scanner<svg><use href="#i-arrow"/></svg></a></li>
+        <li><a class="pill" href="https://github.com/Saikiran-linux/fyj">Source<svg><use href="#i-arrow"/></svg></a></li>
+      </ul>
+      <dl class="project__facts no-read">
+        <div><dt>Scanner</dt><dd>Node, GitHub Actions, Supabase Postgres with pgvector</dd></div>
+        <div><dt>Console</dt><dd>Next.js, Cloudflare Workers, Neon Postgres, Better Auth, Voyage AI</dd></div>
+      </dl>
+      <hr class="essay__rule">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>fyj has two halves. The scanner builds a live index of open jobs straight from company job boards. The console is where a staffing firm works from that index: its operators manage the job seekers they represent, and each seeker's profile is matched against new jobs as they appear, so nobody has to run the search by hand.</p>
+        <p>Job seekers get a read-only view of where their applications stand, and can leave feedback on each one, which goes back into how they are matched.</p>
+        <h2>How it works</h2>
+        <ul>
+          <li>The scanner calls the public APIs of four applicant tracking systems, Greenhouse, Ashby, Lever and SmartRecruiters, across about 2,500 companies every six hours. It follows each job from new to seen to closed, and an adaptive rate limiter halves its pace whenever a provider starts blocking requests.</li>
+          <li>Job descriptions are embedded as they come in, so the index can be searched by meaning as well as by keyword.</li>
+          <li>In the console, a résumé becomes a profile, and each profile runs as a campaign that keeps re-matching as new jobs are scanned, combining keyword and vector search and reranking the results.</li>
+          <li>Each firm's data is kept apart by row-level security in Postgres rather than by application code, so a missed check fails closed instead of leaking another firm's clients.</li>
+        </ul>
+        <h2>Where it stands</h2>
+        <p>Live. The console's backend runs on Cloudflare and its interface on Vercel. Sign-in and tenancy, clients, profiles and campaigns, résumé intake and matching, dashboards and a review queue have all shipped, and the console is being redesigned now.</p>
+      </div>
+
+      <a class="next" href="autopilot.html"><small>Next project</small><span>AI-GP autopilot</span></a>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>Sai Kiran © 2026</p>
+    <ul class="foot__icons">
+      <li><a href="mailto:somasaikiranreddy98@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+      <li><a href="https://github.com/Saikiran-linux" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+      <li><a href="https://x.com/kirrr_reddy" aria-label="X"><svg><use href="#i-x"/></svg></a></li>
+    </ul>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>
