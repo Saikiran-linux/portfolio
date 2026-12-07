@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=b1f4fc11">
+  <link rel="stylesheet" href="styles.css?v=5f15dd17">
 </head>
 <body data-page="home">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -42,8 +42,7 @@
 
     <!-- About -->
     <section class="hero wrap" id="about" aria-labelledby="name">
-      <!-- To use a photo instead: <img class="portrait" src="images/photo.jpg" alt="Sai Kiran"> -->
-      <div class="portrait" aria-hidden="true">SK</div>
+      <img class="portrait" src="images/portrait.webp" alt="Sai Kiran" width="480" height="480">
       <div class="hero__text">
         <h1 id="name">Sai Kiran</h1>
         <button class="read" type="button" data-read="about" hidden>
@@ -67,7 +66,7 @@
         <article class="post">
           <img class="post__img" src="images/future.svg" alt="" width="1200" height="630">
           <div class="post__body">
-            <p class="meta"><span class="meta__mark">Essay</span><span>1 min read</span></p>
+            <p class="meta"><span class="meta__mark">Essay</span><span><time datetime="2026-12-03">Dec 3, 2026</time> · 1 min read</span></p>
             <h3><a href="essays/future.html">A future with AI</a></h3>
             <p>Today we reach intelligence through a chat box or a code editor, interfaces inherited from ordinary computing, so most people assume that's all it's for.</p>
           </div>
@@ -76,7 +75,7 @@
         <article class="post">
           <img class="post__img" src="images/context.svg" alt="" width="1200" height="630">
           <div class="post__body">
-            <p class="meta"><span class="meta__mark">Essay</span><span>1 min read</span></p>
+            <p class="meta"><span class="meta__mark">Essay</span><span><time datetime="2026-12-03">Dec 3, 2026</time> · 1 min read</span></p>
             <h3><a href="essays/context.html">Removing context loading from AI–human interfaces</a></h3>
             <p>The interface never asks you to load context: no pasting, no re-explaining, no setup.</p>
           </div>
@@ -86,13 +85,40 @@
 
     <!-- Questions -->
     <section class="section wrap" id="questions" aria-labelledby="questions-title">
-      <h2 id="questions-title">Two questions sit under everything I work on</h2>
+      <h2 id="questions-title">Questions</h2>
       <button class="read" type="button" data-read="questions" hidden>
         <svg><use href="#i-speaker"/></svg><span>Read aloud</span>
       </button>
+
+      <blockquote class="big-ask">
+        <p>How do you build AI for humans?</p>
+      </blockquote>
+
       <ol class="asks">
-        <li>How do you build AI for humans?</li>
-        <li>How do you load context ambiently?</li>
+        <li class="ask">
+          <h3><a href="questions/llms-enough.html">Are LLMs enough?</a></h3>
+          <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <p>Where things stood before LLMs, what they brought, and the questions today's AI can't answer yet.</p>
+          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+        </li>
+        <li class="ask">
+          <h3><a href="questions/beyond-llms.html">What is beyond LLMs and other turn-based models?</a></h3>
+          <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <p>Models that don't wait for their turn: interaction models that stream, built on transformers and on other architectures.</p>
+          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+        </li>
+        <li class="ask">
+          <h3><a href="questions/context-loading.html">What does removing context loading from human–AI interfaces look like?</a></h3>
+          <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <p>What if the interface never asked you to load context: no pasting, no re-explaining, no setup?</p>
+          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+        </li>
+        <li class="ask">
+          <h3><a href="questions/beyond-screens.html">What happens when intelligence moves beyond computer screens?</a></h3>
+          <svg class="ask__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <p>What happens when AI that needs no context loading becomes part of everyday life.</p>
+          <p class="ask__date no-read"><time datetime="2026-12-07">Dec 7, 2026</time></p>
+        </li>
       </ol>
     </section>
 

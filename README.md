@@ -9,7 +9,8 @@ One long page with a sticky list of sections on the left (shown on wide screens)
 
 - **About**: portrait, name, a two-sentence intro and links.
 - **Writing**: the essays, each with an illustration. Each essay has its own page in `essays/`.
-- **Questions**: the two questions under everything.
+- **Questions**: *How do you build AI for humans?* set as a highlight, then the numbered questions
+  inside it. Each question has its own page in `questions/` that explains it in detail.
 - **Projects**: built work and work coming next, as cards. Each card opens the project's own page in `projects/`.
 - **Bio**: the background, the learning path and the toolkit.
 - **Contact**: email, GitHub and X.
@@ -25,6 +26,8 @@ essay or project page.
 
 - `index.html`: the main page.
 - `essays/future.html`, `essays/context.html`: one page per essay.
+- `questions/<id>.html`: one page per question (llms-enough, beyond-llms, context-loading,
+  beyond-screens).
 - `projects/<id>.html`: one page per project (fyj, autopilot, self-discovering, environments,
   company-brain).
 - `images/`: the essay illustrations (SVG).
@@ -49,10 +52,15 @@ Then open <http://localhost:4173>.
 
 ## Edit content
 
-- **Photo:** replace `<div class="portrait" aria-hidden="true">SK</div>` in `index.html` with
-  `<img class="portrait" src="images/photo.jpg" alt="Sai Kiran">` and add the photo.
+- **Photo:** `images/portrait.webp` (480×480, the picture from the Notion page). Replace the file to
+  change it; keep it square.
+- **Dates:** essays and questions show the date they went on the site, as
+  `<time datetime="2026-12-03">Dec 3, 2026</time>`, on the home page and on their own page.
 - **Essays:** copy an essay page in `essays/`, then add an `<article class="post">` for it under
   Writing in `index.html`, and add it to `PAGES` in `main.js` if it needs an old-style link.
+- **Questions:** copy a page in `questions/`, change its number in the meta line (`Question 02`),
+  title and text, and add an `<li class="ask">` linking to it at the end of `<ol class="asks">` in
+  `index.html` with its upload date in `<p class="ask__date">`. The list numbers itself. Point each page's "Next question" link at the one after it.
 - **Projects:** copy a page in `projects/`, add an `<article class="card" id="proj-<id>">` linking to it
   under the right group in `index.html`, and add it to `PAGES` in `main.js` if it needs an old-style
   `#projects/<id>` link. Each page has the same parts: meta line, title, lede, links, facts, then
