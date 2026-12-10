@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=792cdf56">
+  <link rel="stylesheet" href="../styles.css?v=20261210">
 </head>
 <body data-page="question">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -33,17 +33,90 @@
         <img src="../images/art-beyond-llms.webp" alt="Rushing Water, a painting by John Singer Sargent" width="1109" height="1600">
         <figcaption>John Singer Sargent, <cite>Rushing Water</cite>, c. 1901–7 · <a href="https://unsplash.com/photos/gDOHaHCmkoA">Unsplash</a></figcaption>
       </figure>
-      <p class="meta"><span>Question 02 · <time datetime="2026-12-07">Dec 7, 2026</time></span><span class="meta__mark">Sai Kiran</span></p>
+      <p class="meta"><span>Question 02 · <time datetime="2026-12-07">Dec 7, 2026</time> · 6 min read</span><span class="meta__mark">Sai Kiran</span></p>
       <h1>What is beyond LLMs and other turn-based models?</h1>
-      <p class="question__part">Part of <a href="../#questions">How do you build AI for humans?</a></p>
       <hr class="essay__rule">
       <div class="prose">
-        <p>I'm still writing this one. Here is what it will explore.</p>
-        <ul>
-          <li>The questions from <a href="llms-enough.html">Are LLMs enough?</a>, picked up again.</li>
-          <li>What comes after turn-based models: interaction models that stream.</li>
-          <li>Streaming beyond transformers, with other architectures, such as JEPA, adapted to it.</li>
-        </ul>
+        <p>Most of our interactions with artificial intelligence follow a familiar sequence.</p>
+        <p>We communicate something. The system processes it. The system responds. We consider the response and communicate again.</p>
+        <p>Even when an answer is streamed token by token, the underlying interaction often remains organized around turns.</p>
+        <p>This structure works reasonably well for writing, answering questions, and many computational tasks. But it becomes increasingly unnatural when intelligence participates in an environment that changes continuously.</p>
+        <p>The physical world does not operate in conversational turns.</p>
+
+        <h2>Human interaction is continuous</h2>
+        <p>Consider two people working together to assemble a piece of furniture.</p>
+        <p>Their collaboration consists of more than alternating statements.</p>
+        <p>They observe each other's movements. They anticipate what the other person is trying to do. They interrupt when necessary. They adjust their actions in response to changes. A gesture can communicate an intention while a separate conversation continues.</p>
+        <p>Silence, hesitation, gaze, and body orientation all carry information.</p>
+        <p>This is a fundamentally different interaction pattern from submitting a complete request and waiting for a response.</p>
+        <p>An AI system participating in such an activity would need to process multiple streams of information while simultaneously managing its own outputs.</p>
+        <p>It would need to understand what is changing, what matters, and whether an action it previously planned remains appropriate.</p>
+
+        <h2>Streaming output is not streaming intelligence</h2>
+        <p>There is an important distinction between a model that streams its output and a system that processes the world continuously.</p>
+        <p>Streaming text generation reduces the time before a person sees the beginning of an answer. It does not necessarily allow the system to incorporate new observations while the answer is being produced.</p>
+        <p>Continuous intelligence requires something more.</p>
+        <p>It must be possible for new sensory information to alter the ongoing interaction. The system must handle interruptions, revise an intention, cancel an action, or update its understanding without treating every event as an entirely new session.</p>
+        <p>The architecture must accommodate a world that evolves independently of the model.</p>
+        <p>A useful example is an AI-assisted cooking system. If the system is explaining a recipe while the pan begins to smoke, the new event may be more important than completing the explanation.</p>
+        <p>The system must be able to change its priorities.</p>
+
+        <h2>Interaction as a modeling problem</h2>
+        <p>One direction is to treat interaction itself as something that a model learns.</p>
+        <p>Instead of training exclusively on completed question-and-answer pairs, we could train systems on synchronized sequences of human and machine behavior.</p>
+        <p>These sequences could include speech, video, gestures, pauses, environmental changes, tool calls, and feedback.</p>
+        <p>The objective would not simply be generating the correct response. It would include learning the temporal structure of collaboration.</p>
+        <p>Research into interaction models and full-duplex multimodal systems suggests that some of these behaviors can be learned rather than implemented entirely through manually designed conversation rules.</p>
+        <p>This raises interesting training questions.</p>
+        <p>How should a model learn when to remain silent? How can it distinguish an interruption from background noise? How can it acknowledge someone without distracting them? How should it respond when the human changes their goal halfway through an action?</p>
+        <p>These are interaction capabilities, not merely language capabilities.</p>
+
+        <h2>Intelligence operating at different timescales</h2>
+        <p>Human activity involves processes that operate at different speeds.</p>
+        <p>Avoiding an immediate physical collision requires a much faster response than developing a strategy for the next hour.</p>
+        <p>An intelligent system may similarly benefit from multiple computational loops.</p>
+        <p>A fast interaction model could manage continuous perception, immediate communication, interruption handling, and simple responses.</p>
+        <p>A slower reasoning model could investigate complex problems, evaluate alternative plans, retrieve information, and reason about long-term objectives.</p>
+        <p>An additional control layer could execute physical actions at frequencies appropriate for the hardware.</p>
+        <p>These components would share an evolving representation of the task and environment.</p>
+        <p>The challenge is coordinating them. What happens when a slower planning process returns a result based on a situation that no longer exists? How should conflicting decisions be resolved? Which component has authority to stop an action?</p>
+        <p>A hierarchical system needs mechanisms for state synchronization, task cancellation, versioning, uncertainty, and safety.</p>
+        <p>It should not assume that every decision needs to pass through the most computationally expensive model.</p>
+
+        <h2>Beyond autoregressive prediction</h2>
+        <p>Another direction concerns how intelligence represents and predicts the world.</p>
+        <p>Autoregressive models generate sequences by predicting subsequent elements. This approach has been remarkably successful in language and can also be applied to images, audio, video, and actions.</p>
+        <p>But predicting every detail of a sensory stream may not always be the most useful objective.</p>
+        <p>Consider watching someone reach for a cup.</p>
+        <p>To understand what might happen next, a system may not need to predict the precise color of every future pixel. It may need to predict the movement of the hand, whether the cup will be grasped, and how the relationship between the objects will change.</p>
+        <p>Joint Embedding Predictive Architectures, or JEPAs, explore prediction in learned representation spaces rather than necessarily reconstructing raw sensory observations.</p>
+        <p>A predictive representation could help an AI reason about meaningful changes in an environment without generating an exhaustive reconstruction of that environment.</p>
+        <p>Action-conditioned world models extend this idea toward evaluating how different actions might influence future states.</p>
+        <p>This could support planning before execution.</p>
+        <p>However, JEPA is not automatically an alternative to the Transformer architecture. Transformer-based components can be used within a JEPA system. The distinction concerns the learning objective and representation as much as the underlying network.</p>
+
+        <h2>What would a continuous world model look like?</h2>
+        <p>Imagine a system that continuously receives observations and maintains an evolving internal state.</p>
+        <p>At any given moment, it could estimate what objects are present, how they are moving, what activity is underway, what outcomes are likely, and which aspects of the environment remain uncertain.</p>
+        <p>When the system considers an action, a predictive component could estimate possible consequences.</p>
+        <p>An interaction component could decide whether the appropriate response is to speak, point, wait, or act.</p>
+        <p>The system would then observe what actually happened and update its representation.</p>
+        <p>Unlike a conventional request-response interface, this architecture would be organized around the continuity of the world.</p>
+        <p>Whether such a representation can generalize across sufficiently diverse environments remains an open research problem.</p>
+
+        <h2>Beyond Transformers</h2>
+        <p>It is also worth investigating architectures that may offer different trade-offs for continuous processing.</p>
+        <p>State-space models, recurrent architectures, attention mechanisms, external memory, and hybrid networks provide different ways of maintaining and updating information over time.</p>
+        <p>The question is not which architecture should universally replace Transformers.</p>
+        <p>It is which computational mechanisms are most appropriate for persistent perception, long-term state, temporal reasoning, rapid interaction, and predictive control.</p>
+        <p>Different components of a complete intelligence system may benefit from different architectures.</p>
+
+        <h2>What comes next?</h2>
+        <p>I suspect that the most interesting systems will emerge from the convergence of continuous multimodal interaction, predictive world modeling, persistent memory, and hierarchical action.</p>
+        <p>Such systems may still use language models extensively. But language generation would become one capability within an ongoing process of intelligence.</p>
+        <p>The larger transition would be from models that respond to information toward systems that participate in an evolving situation.</p>
+        <p>And that leads to the next question.</p>
+        <p>If intelligence can continuously perceive and understand the world, how much of our existing interface with it becomes unnecessary?</p>
       </div>
 
       <a class="next" href="context-loading.html"><small>Next question</small><span>What does removing context loading from human–AI interfaces look like?</span></a>

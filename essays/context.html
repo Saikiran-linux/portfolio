@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Removing context loading from AI–human interfaces — Sai Kiran</title>
-  <meta name="description" content="The interface never asks you to load context: no pasting, no re-explaining, no setup.">
-  <meta property="og:title" content="Removing context loading from AI–human interfaces">
-  <meta property="og:description" content="The interface never asks you to load context: no pasting, no re-explaining, no setup.">
+  <title>Removing context loading from human–AI interfaces — Sai Kiran</title>
+  <meta name="description" content="A considerable portion of prompting is not actually communicating intent. It is reconstructing a context that already exists in the real world.">
+  <meta property="og:title" content="Removing context loading from human–AI interfaces">
+  <meta property="og:description" content="A considerable portion of prompting is not actually communicating intent. It is reconstructing a context that already exists in the real world.">
   <meta property="og:type" content="article">
   <meta name="theme-color" content="#f8f2ee">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=792cdf56">
+  <link rel="stylesheet" href="../styles.css?v=20261210">
 </head>
 <body data-page="essay">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -33,11 +33,59 @@
         <img src="../images/art-context-renoir.webp" alt="Landscape with a Girl, a watercolour by Auguste Renoir" width="1600" height="1261">
         <figcaption>Auguste Renoir, <cite>Landscape with a Girl</cite>, 1880s or early 1890s · <a href="https://unsplash.com/photos/RpN1f3wQeMk">Unsplash</a></figcaption>
       </figure>
-      <p class="meta"><span>Essay · <time datetime="2026-12-03">Dec 3, 2026</time> · 1 min read</span><span class="meta__mark">Sai Kiran</span></p>
-      <h1>Removing context loading from AI–human interfaces</h1>
+      <p class="meta"><span>Essay · <time datetime="2026-12-03">Dec 3, 2026</time> · 5 min read</span><span class="meta__mark">Sai Kiran</span></p>
+      <h1>Removing context loading from human–AI interfaces</h1>
       <hr class="essay__rule">
       <div class="prose">
-        <p>The interface never asks you to load context: no pasting, no re-explaining, no setup. Observing through cameras and sensors gets there, and runs straight into privacy. Keeping intelligence on the device answers that, but the most capable models still live in the cloud.</p>
+        <p>One of the things we have accepted about interacting with artificial intelligence is that, before it can help us, we must explain our situation to it.</p>
+        <p>We open an application, describe what we are doing, provide relevant documents, explain what happened previously, specify what we want, and sometimes correct the assumptions the model makes. We call this prompting. But a considerable portion of prompting is not actually communicating intent. It is reconstructing a context that already exists in the real world.</p>
+        <p>I think of this process as <strong>context loading</strong>.</p>
+        <p>Imagine working alongside another person who has been present throughout an activity. If something goes wrong, you might simply look at them and say, “Why is this happening?” They understand what “this” refers to because they share your environment, have witnessed the preceding events, and possess some understanding of your intentions.</p>
+        <p>With most AI interfaces, the same question requires an elaborate explanation. The intelligence may be capable of solving the problem, but the interface prevents it from having the information necessary to do so naturally.</p>
+        <p>This raises a question: how much of the interaction between humans and AI exists only because AI does not share our context?</p>
+
+        <h2>The burden of making ourselves machine-readable</h2>
+        <p>Throughout the history of computing, humans have adapted themselves to machines.</p>
+        <p>We learned programming languages, command-line syntax, graphical interfaces, file systems, and application-specific workflows. Large language models removed a substantial portion of that adaptation by allowing us to communicate in natural language.</p>
+        <p>However, natural language is not necessarily the most natural way to communicate everything.</p>
+        <p>When repairing a physical object, pointing at a component is easier than describing its position. When cooking, showing the current state of a dish is easier than explaining its texture, color, ingredients, and preparation history. When debugging software, access to relevant execution logs and code changes is more useful than asking someone to summarize them manually.</p>
+        <p>Language is remarkably expressive, but it is also a way of compressing experience. Every time we reconstruct a situation through words, we decide which information matters and discard the rest.</p>
+        <p>The next improvement in human–AI interaction may not come from better prompting. It may come from eliminating the need to prompt for information that the system can obtain independently.</p>
+
+        <h2>From receiving information to observing the world</h2>
+        <p>An AI system that does not require context loading needs a different relationship with its environment.</p>
+        <p>Rather than depending exclusively on explicit inputs, it could maintain a continuously updated representation of relevant circumstances through cameras, microphones, software activity, environmental sensors, spatial information, and previous interactions.</p>
+        <p>Consider a system assisting someone with assembling furniture.</p>
+        <p>It would not need to repeatedly ask which step the person is on. It could observe the components, recognize completed stages, compare the current arrangement with the intended result, and provide assistance when necessary.</p>
+        <p>The human would still determine the goal. What disappears is the repeated work of explaining the state of the task.</p>
+        <p>This distinction matters. Removing context loading does not mean removing human control. It means separating the communication of intention from the communication of information that already exists.</p>
+
+        <h2>Observation is not understanding</h2>
+        <p>Giving an AI access to a camera does not automatically create contextual intelligence.</p>
+        <p>A camera provides observations, not a coherent understanding of what is happening. The system must recognize objects, track changes, understand relationships, distinguish relevant events from irrelevant ones, and maintain continuity over time.</p>
+        <p>It must also represent uncertainty. Seeing someone hold a screwdriver does not establish that they intend to repair something. Looking at an object does not necessarily imply interest in it.</p>
+        <p>A useful contextual system would need to distinguish observed facts, inferred intentions, remembered information, and unresolved possibilities.</p>
+        <p>This suggests an architecture consisting of continuous perception, temporal state estimation, selective memory, reasoning, and an interaction policy that determines whether assistance is appropriate.</p>
+        <p>The interaction policy may be as important as the reasoning model itself. A system can correctly understand a situation and still respond at the wrong moment.</p>
+
+        <h2>The privacy contradiction</h2>
+        <p>The most direct way to eliminate context loading is to allow AI to observe more of our lives. Unfortunately, this also creates one of the strongest arguments against such systems.</p>
+        <p>Continuous visual and auditory access can expose private conversations, relationships, workplaces, locations, and personal routines. It can also capture information about people who have never consented to interact with the AI.</p>
+        <p>One possible direction is local intelligence.</p>
+        <p>A device could process sensory information locally, discard unnecessary recordings, identify relevant events, and retain only the information required for an explicitly authorized purpose.</p>
+        <p>However, there is a practical tension between the computational limitations of personal devices and the capabilities of larger models running in data centers.</p>
+        <p>A hybrid architecture may offer a better starting point. Local models could handle continuous perception, privacy filtering, simple decisions, and personal memory. More computationally demanding reasoning could be delegated to remote models when necessary and permitted.</p>
+        <p>Even then, local processing is not sufficient by itself. Information stored locally can still be misused, and extracted semantic representations can reveal sensitive details without containing the original recordings.</p>
+        <p>Privacy must therefore become a property of the entire system: what it observes, what it infers, what it remembers, what it transfers, and what it is allowed to do.</p>
+
+        <h2>Toward interfaces without preparation</h2>
+        <p>The ideal system would not require us to prepare for an interaction with intelligence.</p>
+        <p>We would not need to open a specific application, reconstruct the history of a task, or repeatedly introduce ourselves and our preferences.</p>
+        <p>Instead, intelligence would have access to the minimum relevant context, understand what remains uncertain, and participate in the activity through an appropriate interaction.</p>
+        <p>Sometimes that interaction would be a conversation. Sometimes it would be a visual indication, a subtle sound, a gesture, or an action. Sometimes the most appropriate response would be silence.</p>
+        <p>The goal is not to create an AI that knows everything about us.</p>
+        <p>It is to create an AI that makes us do less unnecessary work to be understood.</p>
+        <p>Perhaps the ultimate measure of progress in human–AI interfaces is not how effectively humans can communicate with intelligence, but how much unnecessary communication intelligence can eliminate.</p>
       </div>
 
       <a class="next" href="future.html"><small>Next essay</small><span>A future with AI</span></a>

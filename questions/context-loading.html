@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=792cdf56">
+  <link rel="stylesheet" href="../styles.css?v=20261210">
 </head>
 <body data-page="question">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -30,29 +30,111 @@
   <main id="main">
     <article class="essay question" id="question">
       <figure class="art">
-        <img src="../images/art-context-loading.webp" alt="The Girl by the Window, a painting by Edvard Munch" width="1081" height="1600">
-        <figcaption>Edvard Munch, <cite>The Girl by the Window</cite>, 1893 · <a href="https://unsplash.com/photos/VSmkrT-q_b4">Unsplash</a></figcaption>
+        <img src="../images/art-context-summer.webp" alt="Summer (Young Woman in a Flowering Field), a painting by Auguste Renoir" width="643" height="800">
+        <figcaption>Auguste Renoir, <cite>Summer (Young Woman in a Flowering Field)</cite>, 1884 · <a href="https://www.christies.com/lot/lot-4742901">Christie’s</a></figcaption>
       </figure>
-      <p class="meta"><span>Question 03 · <time datetime="2026-12-07">Dec 7, 2026</time></span><span class="meta__mark">Sai Kiran</span></p>
+      <p class="meta"><span>Question 03 · <time datetime="2026-12-07">Dec 7, 2026</time> · 6 min read</span><span class="meta__mark">Sai Kiran</span></p>
       <h1>What does removing context loading from human–AI interfaces look like?</h1>
-      <p class="question__part">Part of <a href="../#questions">How do you build AI for humans?</a></p>
       <hr class="essay__rule">
       <div class="prose">
-        <p>What if the interface never asked you to load context into it: no pasting, no re-explaining, no setup?</p>
-        <p>The best way to remove context loading is for the AI to observe what you do, through cameras, sensors or anything else.</p>
-        <p>That raises obvious questions about privacy. One solution is to keep the intelligence local, on your own device. But on-device AI isn't the most intelligent, and for the best performance, at least for now, you have to use proprietary models, which means sending your data to the cloud.</p>
-        <h2>Still to explore</h2>
-        <ul>
-          <li>Once the intelligence is there, whether it is enough.</li>
-          <li>A few examples of what no context loading looks like.</li>
-          <li>Why a system still has to be built around it: intelligence that can observe, think, hear and write is useless without eyes and ears.</li>
-          <li>The challenges in adopting these systems, and possible solutions.</li>
-        </ul>
+        <p>What would an interface look like if it never required a person to load context into it?</p>
+        <p>No pasting documents into a conversation. No repeatedly explaining what happened yesterday. No describing the environment in front of them. No switching between applications simply to make information available to an intelligent system.</p>
+        <p>The previous questions explored whether language models are sufficient and what continuous intelligence might look like.</p>
+        <p>Suppose we eventually have intelligence that can continuously perceive, reason, remember, and interact.</p>
+        <p>What kind of system should we build around it?</p>
+
+        <h2>Understanding what context actually is</h2>
+        <p>Context is often treated as the information contained within a model's context window.</p>
+        <p>But human context is considerably richer than a sequence of tokens.</p>
+        <p>It includes the physical environment, the task being performed, previous events, relevant relationships, personal preferences, available resources, current constraints, and the intention behind an action.</p>
+        <p>It also includes information that changes from moment to moment.</p>
+        <p>A person preparing dinner has a goal, a set of available ingredients, a physical workspace, a sequence of completed actions, limited time, and potentially other people to accommodate.</p>
+        <p>Much of this information exists without ever being expressed through language.</p>
+        <p>An intelligent system needs a way of accessing the relevant portions of this context without requiring the person to explicitly encode all of it.</p>
+
+        <h2>What removing context loading looks like</h2>
+
+        <h3>Learning</h3>
+        <p>Imagine a student working through a mathematical problem on paper.</p>
+        <p>Instead of photographing the page, uploading it, and explaining where they are struggling, the student could work with an opt-in visual assistant that understands the progression of their solution.</p>
+        <p>It could recognize the point at which their reasoning became inconsistent.</p>
+        <p>Rather than immediately revealing the correct answer, it might offer a small hint related to the specific misconception.</p>
+        <p>The interaction is different because the system observes the learning process, not merely its final result.</p>
+
+        <h3>Software development</h3>
+        <p>A developer encounters an unexpected error.</p>
+        <p>A context-aware assistant could already have authorized access to the relevant code, recent changes, application logs, dependency information, and previous attempts to resolve the issue.</p>
+        <p>The developer would not need to decide which pieces of information to copy into a conversation.</p>
+        <p>The system could investigate using the actual state of the development environment.</p>
+        <p>Importantly, it could distinguish verified findings from hypotheses and test proposed changes before declaring the problem resolved.</p>
+
+        <h3>Finding physical objects</h3>
+        <p>Suppose a person cannot remember where they left an item.</p>
+        <p>With selective event memory and object tracking, an assistant could potentially retrieve the last reliably observed location of that object.</p>
+        <p>The system would not need to continuously retain every video frame. It could maintain a limited record of relevant object-related events.</p>
+        <p>It would also need to communicate uncertainty: the last observed location is not necessarily the current location.</p>
+
+        <h3>Physical repair</h3>
+        <p>A person is attempting to repair a household appliance.</p>
+        <p>Instead of describing a component through text, they could point at it. A spatially grounded assistant could identify the referenced object and, when sufficiently certain and safe, highlight a relevant component or retrieve an appropriate instruction.</p>
+        <p>Language would still be useful for explanation, but spatial references could replace unnecessary verbal descriptions.</p>
+        <p>These examples share the same principle: humans should not have to manually communicate information that the system can reliably obtain through authorized observation.</p>
+
+        <h2>Intelligence needs a body, but not necessarily a robot</h2>
+        <p>A model capable of processing images is not the same thing as a system that can see.</p>
+        <p>A model capable of interpreting audio is not the same thing as a system that can listen continuously.</p>
+        <p>A model capable of reasoning about an action is not the same thing as a system capable of executing it.</p>
+        <p>The capabilities of a model are only accessible through the surrounding infrastructure.</p>
+        <p>Cameras become visual input channels. Microphones become auditory channels. Motion sensors provide information about movement. Software integrations expose digital state. Actuators and tool interfaces allow the system to produce consequences.</p>
+        <p>This infrastructure can be distributed across multiple devices.</p>
+        <p>Glasses may provide spatial context. Earbuds may provide private auditory communication. A watch or ring may provide deliberate gestures and haptic feedback. A computer may provide software state. A home may provide environmental information and authorized device control.</p>
+        <p>The intelligence is not necessarily contained within any one of these devices.</p>
+        <p>The devices collectively define how the intelligence participates in the human world.</p>
+
+        <h2>A context architecture</h2>
+        <p>I imagine a system with several distinct layers.</p>
+        <p>The first layer would collect authorized sensory and digital observations.</p>
+        <p>The second would transform those observations into structured information, including objects, events, relationships, and changes in the environment.</p>
+        <p>The third would maintain a representation of the current situation and relevant historical information.</p>
+        <p>A reasoning layer would retrieve the context required for a particular task.</p>
+        <p>An interaction policy would determine whether to ask a question, provide assistance, take an authorized action, or remain silent.</p>
+        <p>A verification layer would examine whether its understanding and actions are consistent with available evidence.</p>
+        <p>Separating these responsibilities would help prevent a large model from becoming responsible for every decision, including decisions that require deterministic control or stronger safety guarantees.</p>
+
+        <h2>Context retrieval rather than context accumulation</h2>
+        <p>A natural temptation is to store everything.</p>
+        <p>If historical information makes an AI more useful, perhaps recording every event will make it maximally useful.</p>
+        <p>But this approach has computational, practical, and ethical problems.</p>
+        <p>Most observations are irrelevant to most tasks. Old information can become misleading. Sensitive information can be retained without a legitimate purpose. The system may also retrieve the wrong memories and become confidently mistaken.</p>
+        <p>A better approach may be selective memory.</p>
+        <p>The system could retain meaningful events, track their sources, assign confidence, recognize expiration, and distinguish what it directly observed from what it inferred.</p>
+        <p>Context should be retrieved according to the task rather than indiscriminately provided to every model invocation.</p>
+        <p>In other words, context management may become a significant engineering discipline of its own.</p>
+
+        <h2>The problem of adoption</h2>
+        <p>Even if these systems become technically feasible, people may not want to use them.</p>
+        <p>Someone wearing camera-equipped glasses in a private conversation creates concerns for everyone present, not only the wearer.</p>
+        <p>An assistant that speaks unexpectedly in a social setting may create embarrassment.</p>
+        <p>A system that makes frequent incorrect assumptions may force its user to spend more effort correcting it than they would have spent communicating manually.</p>
+        <p>There are also constraints related to battery life, heat, device weight, latency, network availability, accessibility, and cost.</p>
+        <p>These problems cannot all be solved through better intelligence.</p>
+        <p>They require deliberate choices about hardware, interaction design, data governance, and social conventions.</p>
+        <p>Possible approaches include clearly visible sensing indicators, temporary private modes, purpose-limited memory, selective local processing, accessible permission controls, and predictable mechanisms for overriding the system.</p>
+
+        <h2>Does the prompt disappear entirely?</h2>
+        <p>Probably not.</p>
+        <p>There will always be situations in which a person's intentions are ambiguous, their preferences have changed, or their desired outcome is not observable.</p>
+        <p>The system must ask when it does not know.</p>
+        <p>The purpose of removing context loading is not to eliminate language or explicit interaction. It is to eliminate the unnecessary parts of those interactions.</p>
+        <p>A person should communicate what they want when that intention cannot be inferred reliably.</p>
+        <p>They should not have to continuously reconstruct the world in which that intention exists.</p>
+        <p>The most successful context-aware interface may therefore not be the one that requires the fewest prompts under all circumstances.</p>
+        <p>It may be the one that asks the right questions, only when necessary.</p>
       </div>
 
       <a class="next" href="beyond-screens.html"><small>Next question</small><span>What happens when intelligence moves beyond computer screens?</span></a>
 
-      <a class="next" href="../essays/context.html"><small>Related essay</small><span>Removing context loading from AI–human interfaces</span></a>
+      <a class="next" href="../essays/context.html"><small>Related essay</small><span>Removing context loading from human–AI interfaces</span></a>
     </article>
   </main>
 

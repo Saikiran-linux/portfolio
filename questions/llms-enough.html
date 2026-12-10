@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=792cdf56">
+  <link rel="stylesheet" href="../styles.css?v=20261210">
 </head>
 <body data-page="question">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -33,18 +33,92 @@
         <img src="../images/art-llms-enough.webp" alt="Birmingham Reference Library, The Reading Room, a painting by Edward Richard Taylor" width="1600" height="895">
         <figcaption>Edward Richard Taylor, <cite>Birmingham Reference Library, The Reading Room</cite>, 1881 · <a href="https://unsplash.com/photos/GAe5wQH8Pxg">Unsplash</a></figcaption>
       </figure>
-      <p class="meta"><span>Question 01 · <time datetime="2026-12-07">Dec 7, 2026</time></span><span class="meta__mark">Sai Kiran</span></p>
+      <p class="meta"><span>Question 01 · <time datetime="2026-12-07">Dec 7, 2026</time> · 5 min read</span><span class="meta__mark">Sai Kiran</span></p>
       <h1>Are LLMs enough?</h1>
-      <p class="question__part">Part of <a href="../#questions">How do you build AI for humans?</a></p>
       <hr class="essay__rule">
       <div class="prose">
-        <p>I'm still writing this one. Here is what it will explore.</p>
+        <p>Large language models have changed what we expect computers to be capable of. They can participate in conversations, write software, synthesize information, explain unfamiliar concepts, interpret images when extended into multimodal systems, and assist with tasks that previously required specialized interfaces.</p>
+        <p>But in considering the future of artificial intelligence, I keep returning to a more fundamental question.</p>
+        <p>Are large language models sufficient foundations for the kind of intelligence we ultimately want to build?</p>
+        <p>To investigate this, it is useful to distinguish what LLMs actually changed from the broader properties we associate with intelligence.</p>
+
+        <h2>Before artificial intelligence</h2>
+        <p>Ordinary computing traditionally required humans to describe not only what they wanted to achieve, but often how the computer should achieve it.</p>
+        <p>A program consisted of explicit instructions, conditions, data structures, and transformations. Computers were extraordinarily capable of executing these instructions but generally lacked the ability to interpret an unfamiliar goal outside the boundaries of their programming.</p>
+        <p>Earlier approaches to artificial intelligence attempted to overcome this limitation through symbolic reasoning, search, knowledge representation, expert systems, and statistical learning.</p>
+        <p>Each approach captured something important about intelligence.</p>
+        <p>Symbolic systems represented explicit knowledge and relationships. Search algorithms explored possible decisions. Machine learning allowed systems to derive patterns from examples. Reinforcement learning introduced learning through interaction and consequences.</p>
+        <p>The history of AI is therefore not simply a progression from unintelligent computers to LLMs. It is a collection of attempts to solve different aspects of intelligence.</p>
+
+        <h2>What LLMs brought</h2>
+        <p>The remarkable contribution of large language models was the emergence of broadly reusable capabilities through large-scale learning.</p>
+        <p>Instead of developing a separate system for every language task, a broadly pretrained model could be adapted to translation, summarization, question answering, software generation, and many other activities.</p>
+        <p>Language also provided a common interaction layer.</p>
+        <p>A person could describe a desired outcome without necessarily knowing the appropriate software, command, or computational procedure.</p>
+        <p>The resulting change was not merely an improvement in natural language processing. It was a reduction in the cost of expressing intent to machines.</p>
+        <p>However, the ability to interpret and generate language should not automatically be equated with every other capability needed for intelligence.</p>
+
+        <h2>Intelligence outside language</h2>
+        <p>Consider a person learning to ride a bicycle.</p>
+        <p>They can read an excellent explanation of balance, friction, momentum, steering, and acceleration. Yet possessing that explanation is not equivalent to knowing how to ride.</p>
+        <p>The skill involves continuous perception, rapid correction, bodily feedback, predictive understanding, and adaptation to changing conditions.</p>
+        <p>Language can describe these processes, but executing them requires different representations and mechanisms.</p>
+        <p>Similar distinctions exist throughout human activity.</p>
+        <p>Knowing that an object may fall is different from predicting its motion accurately enough to catch it.</p>
+        <p>Knowing the instructions for cooking is different from recognizing when ingredients have reached the appropriate state.</p>
+        <p>Knowing how to communicate is different from understanding when another person wants to interrupt, needs clarification, or would prefer silence.</p>
+        <p>This suggests that language-based intelligence is an important component of a broader intelligent system, rather than necessarily the complete system itself.</p>
+
+        <h2>What questions are difficult for present-day AI systems?</h2>
+        <p>Some questions expose limitations that are not primarily linguistic.</p>
+
+        <h3>What is happening right now?</h3>
+        <p>Answering this reliably requires perception, temporal continuity, and a representation of the current environment.</p>
+        <p>A model cannot independently know about events it has not observed or received information about.</p>
+
+        <h3>What is about to happen?</h3>
+        <p>This requires predicting how an environment evolves, including the consequences of actions.</p>
+        <p>A plausible verbal prediction is not necessarily an accurate physical prediction.</p>
+
+        <h3>What should be done before the human asks?</h3>
+        <p>This requires an interaction policy that balances inferred goals, uncertainty, timing, authorization, and the cost of interrupting someone.</p>
+
+        <h3>What has changed since our previous interaction?</h3>
+        <p>This requires persistent state, memory, temporal reasoning, and the ability to identify which previous information remains valid.</p>
+
+        <h3>Did the intended action actually succeed?</h3>
+        <p>This requires verification and observation of consequences rather than simply producing a description of success.</p>
+        <p>A language model may contribute to answering all of these questions. But reliable solutions also require systems that provide the relevant information, represent state, take actions, and evaluate outcomes.</p>
+
+        <h2>The model versus the system</h2>
+        <p>It is important not to attribute the limitations of a particular chatbot to all possible language-model-based systems.</p>
+        <p>A language model can be connected to tools, sensors, databases, memory systems, other models, and action interfaces. Agent architectures can use it as a planning or reasoning component within an ongoing feedback loop.</p>
+        <p>This makes the distinction between a model and an intelligent system especially important.</p>
+        <p>A model provides learned computational capabilities. A system determines how those capabilities receive information, maintain state, interact with an environment, and produce consequences.</p>
+        <p>It is entirely possible that LLMs will remain central components of future intelligent systems.</p>
+        <p>What remains uncertain is whether language-model objectives and architectures alone can efficiently provide all the necessary capabilities.</p>
+
+        <h2>What other components might intelligence need?</h2>
+        <p>A broader architecture could include:</p>
         <ul>
-          <li>Where things stood before LLMs, and before artificial intelligence.</li>
-          <li>What LLMs brought.</li>
-          <li>The different questions that aren't possible for present-day AI.</li>
-          <li>Where those questions lead.</li>
+          <li>Perception models that interpret sensory information.</li>
+          <li>World models that predict how environments evolve.</li>
+          <li>Interaction models that manage continuous communication.</li>
+          <li>Persistent memory systems that maintain continuity.</li>
+          <li>Action policies that produce physical or digital behavior.</li>
+          <li>Verification systems that evaluate decisions and outcomes.</li>
+          <li>Learning mechanisms that adapt from experience.</li>
         </ul>
+        <p>Some of these components may eventually be combined into general models. Others may remain specialized because they require different training objectives, representations, latency constraints, or reliability guarantees.</p>
+
+        <h2>Where this question leads</h2>
+        <p>I do not think the useful distinction is whether LLMs are intelligent or unintelligent.</p>
+        <p>The more interesting question is what forms of intelligence are efficiently represented through language modeling, and what forms require fundamentally different mechanisms.</p>
+        <p>Perhaps the next major advance will not be a model that produces substantially better answers.</p>
+        <p>Perhaps it will be a system that no longer treats answering questions as the primary purpose of intelligence.</p>
+        <p>A system that observes, predicts, remembers, interacts, acts, and learns from the consequences of its behavior.</p>
+        <p>If so, the question is no longer simply how to build a better language model.</p>
+        <p>It is how to build a complete intelligent system around the capabilities that language models have made possible.</p>
       </div>
 
       <a class="next" href="beyond-llms.html"><small>Next question</small><span>What is beyond LLMs and other turn-based models?</span></a>
