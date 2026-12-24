@@ -62,6 +62,6 @@ Then open <http://localhost:4173>.
   title and text, and add an `<li class="ask">` linking to it at the end of `<ol class="asks">` in
   `index.html` with its upload date in `<p class="ask__date">`. The list numbers itself. Point each page's "Next question" link at the one after it.
 - **Projects:** copy a page in `projects/`, add an `<article class="card" id="proj-<id>">` linking to it
-  under the right group in `index.html`, and add it to `PAGES` in `main.js` if it needs an old-style
+  in the order you want in `index.html`, and add it to `PAGES` in `main.js` if it needs an old-style
   `#projects/<id>` link. Each page has the same parts: meta line, title, lede, links, facts, then
   sections: what it is, how it works, problems and how they were solved, result, where it stands.

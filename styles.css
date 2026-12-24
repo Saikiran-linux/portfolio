@@ -242,15 +242,9 @@ svg { flex: none; }
 
 /* ---------- Projects ---------- */
 
-.group {
-  margin: 3.5rem 0 1.25rem;
-  font-size: 1.125rem; font-weight: 500; color: var(--soft);
-}
-.group:first-of-type { margin-top: 3rem; }
-
 .cards {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.5rem; margin-top: 3rem;
 }
 /* The whole card opens the project page; its tag links sit above that. */
 .card {
@@ -261,12 +255,12 @@ svg { flex: none; }
   transition: border-color .2s;
 }
 .card:hover { border-color: var(--ink); }
-.card h4 { padding-right: 1.75rem; font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; }
-.card h4 a { text-decoration: none; }
-.card h4 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.card:hover h4 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.card:has(h4 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.card h4 a:focus-visible { outline: none; }
+.card h3 { padding-right: 1.75rem; font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; }
+.card h3 a { text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.card:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card h3 a:focus-visible { outline: none; }
 .card__go {
   position: absolute; top: 1.15rem; right: 1rem;
   width: 1.1rem; height: 1.1rem;
