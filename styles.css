@@ -249,7 +249,7 @@ svg { flex: none; }
 .group:first-of-type { margin-top: 3rem; }
 
 .cards {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 /* The whole card opens the project page; its tag links sit above that. */
@@ -413,6 +413,7 @@ img[src*="art-context-renoir"] { object-position: 50% 72%; }
   width: .6rem; height: 1px; background: var(--accent);
 }
 .prose ul + p { margin-top: 1.25rem; }
+.prose .sample { margin: 1.25rem 0 0; padding-left: 1.5rem; border-left: 1px solid var(--accent); font-style: italic; }
 
 /* ---------- Question pages ---------- */
 
@@ -424,7 +425,6 @@ img[src*="art-context-renoir"] { object-position: 50% 72%; }
 /* ---------- Narrower screens ---------- */
 
 @media (max-width: 56rem) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .post { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; }
 }
 

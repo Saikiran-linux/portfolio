@@ -27,7 +27,7 @@ essay or project page (`#projects/environments` opens the beyond-screens questio
 - `essays/future.html`, `essays/context.html`: one page per essay.
 - `questions/<id>.html`: one page per question (llms-enough, beyond-llms, context-loading,
   beyond-screens).
-- `projects/<id>.html`: one page per project (fyj, autopilot, self-discovering).
+- `projects/<id>.html`: one page per project (fyj, autopilot, gpt2, self-discovering).
 - `images/`: the portrait, and a painting for each essay and question (`art-<id>.webp`, plus a
   `-thumb` for the lists). The paintings are public-domain works found on Unsplash, credited under
   each one on its page.
@@ -64,4 +64,4 @@ Then open <http://localhost:4173>.
 - **Projects:** copy a page in `projects/`, add an `<article class="card" id="proj-<id>">` linking to it
   under the right group in `index.html`, and add it to `PAGES` in `main.js` if it needs an old-style
   `#projects/<id>` link. Each page has the same parts: meta line, title, lede, links, facts, then
-  sections.
+  sections: what it is, how it works, problems and how they were solved, result, where it stands.

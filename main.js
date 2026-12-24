@@ -13,6 +13,7 @@
     context: "essays/context.html",
     fyj: "projects/fyj.html",
     autopilot: "projects/autopilot.html",
+    gpt2: "projects/gpt2.html",
     "self-discovering": "projects/self-discovering.html",
     environments: "questions/beyond-screens.html",
   };

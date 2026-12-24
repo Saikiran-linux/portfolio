@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>fyj — Sai Kiran</title>
-  <meta name="description" content="Reads the job boards of 2,500 companies every six hours and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.">
+  <meta name="description" content="Reads the job boards of more than 6,000 companies and matches each job seeker's profile against the openings it finds, so nobody has to run the search by hand.">
   <meta property="og:title" content="fyj">
-  <meta property="og:description" content="Reads the job boards of 2,500 companies every six hours and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.">
+  <meta property="og:description" content="Reads the job boards of more than 6,000 companies and matches each job seeker's profile against the openings it finds, so nobody has to run the search by hand.">
   <meta property="og:type" content="article">
   <meta name="theme-color" content="#f8f2ee">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261210">
+  <link rel="stylesheet" href="../styles.css?v=20261224">
 </head>
 <body data-page="project">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -31,30 +31,52 @@
     <article class="essay project" id="project">
       <p class="meta"><span>Project · Built</span><span class="meta__mark">Sai Kiran</span></p>
       <h1>fyj</h1>
-      <p class="project__lede">Reads the job boards of 2,500 companies every six hours and keeps each job seeker's profile matched against tens of thousands of live jobs, so the search happens without them.</p>
+      <p class="project__lede">Reads the job boards of more than 6,000 companies and matches each job seeker's profile against the openings it finds, so nobody has to run the search by hand.</p>
       <ul class="pills">
-        <li><a class="pill" href="https://fyj-console.vercel.app">Console<svg><use href="#i-arrow"/></svg></a></li>
-        <li><a class="pill" href="https://fyj-scanner.vercel.app">Scanner<svg><use href="#i-arrow"/></svg></a></li>
         <li><a class="pill" href="https://github.com/Saikiran-linux/fyj">Source<svg><use href="#i-arrow"/></svg></a></li>
       </ul>
       <dl class="project__facts">
         <div><dt>Scanner</dt><dd>Node, GitHub Actions, Supabase Postgres with pgvector</dd></div>
-        <div><dt>Console</dt><dd>Next.js, Cloudflare Workers, Neon Postgres, Better Auth, Voyage AI</dd></div>
+        <div><dt>Console</dt><dd>Next.js, Cloudflare Workers, Neon Postgres, Better Auth, Voyage AI, LangGraph</dd></div>
       </dl>
       <hr class="essay__rule">
       <div class="prose">
-        <h2>What it does</h2>
-        <p>fyj has two halves. The scanner builds a live index of open jobs straight from company job boards. The console is where a staffing firm works from that index: its operators manage the job seekers they represent, and each seeker's profile is matched against new jobs as they appear, so nobody has to run the search by hand.</p>
-        <p>Job seekers get a read-only view of where their applications stand, and can leave feedback on each one, which goes back into how they are matched.</p>
+        <h2>What it is</h2>
+        <p>fyj is a job search system for staffing firms, in two halves. The scanner builds an index of open jobs straight from company job boards. The console is where a firm works from that index: its operators manage the job seekers they represent, and each seeker's profile is matched against new jobs as they appear.</p>
+        <p>Job seekers get a read-only view of where their applications stand, and can leave feedback on each one.</p>
         <h2>How it works</h2>
         <ul>
-          <li>The scanner calls the public APIs of four applicant tracking systems, Greenhouse, Ashby, Lever and SmartRecruiters, across about 2,500 companies every six hours. It follows each job from new to seen to closed, and an adaptive rate limiter halves its pace whenever a provider starts blocking requests.</li>
-          <li>Job descriptions are embedded as they come in, so the index can be searched by meaning as well as by keyword.</li>
-          <li>In the console, a résumé becomes a profile, and each profile runs as a campaign that keeps re-matching as new jobs are scanned, combining keyword and vector search and reranking the results.</li>
-          <li>Each firm's data is kept apart by row-level security in Postgres rather than by application code, so a missed check fails closed instead of leaking another firm's clients.</li>
+          <li>The scanner reads the public job APIs of five applicant tracking systems: Greenhouse, Ashby, Lever, SmartRecruiters and Workday. It was scheduled to run every six hours, split across four parallel workers.</li>
+          <li>It follows each job from new to seen to closed. A rate limiter slows down whenever a provider starts blocking requests.</li>
+          <li>A résumé is summarised into the same 14-field format as the job descriptions, so the two can be compared like for like.</li>
+          <li>Matching combines search by meaning with search by keyword, then a reranking model puts the best candidates in order.</li>
+          <li>When an operator approves a match, a model drafts a résumé tailored to that job, critiques it and revises it.</li>
+          <li>Each firm's data is kept apart by row-level security in Postgres rather than by application code, so a missed check returns nothing instead of another firm's clients.</li>
+        </ul>
+        <h2>Problems and how they were solved</h2>
+        <h3>More than half the index was silently frozen</h3>
+        <p>For 19 days, 1,139 companies failed to save on every scan, which left 62,182 jobs, 59% of the index, out of date. The database API needs every row in a batch to have the same fields, and an optimisation had started sending job descriptions only for the rows that changed. Any company with a mix of changed and unchanged jobs was rejected whole.</p>
+        <p>Rows are now grouped by the fields they carry and saved group by group. Failed saves went from 1,314 to 0 on the next run. A scan now also marks itself as failed when more than 5% of companies can't be saved, so this can't stay hidden again.</p>
+        <h3>38,000 "new" jobs that weren't new</h3>
+        <p>Every scan reported about 38,000 new jobs while the total barely moved. One scan had really added 2,323. The scanner was paging through a large table without a fixed order, so pages overlapped: 105,780 rows came back, but only 68,882 were distinct. Paging by a unique key instead returned every row exactly once.</p>
+        <h3>The main table was getting too heavy</h3>
+        <p>Full job descriptions sat in the table that every query touched. Moving them to their own table took it from 883 MB to 259 MB, and the jobs table was split into 16 partitions while it was still small enough to rewrite. One dashboard query that had been timing out at 12.7 seconds came down to 95 milliseconds with the right index.</p>
+        <h3>One slow provider stalled whole scans</h3>
+        <p>Workday needs a separate request for every job description, and two very large Workday boards landed on the same worker. It ran past the 30-minute limit and was killed before it could finish cleanly. Descriptions are now fetched from several providers at once, with a 24-minute deadline, and whatever is left waits for the next scan.</p>
+        <h3>The first matching method was the worst one</h3>
+        <p>I compared ten ways of matching résumés to jobs, using three résumés and two stronger models as judges. The method in use, comparing embeddings alone, came last. Plain keyword overlap beat it, and adding a reranking step did best of all, raising the share of good jobs found from 43% to 80% in that test. The console moved to combined search plus reranking as a result.</p>
+        <h3>A good candidate with zero matches</h3>
+        <p>One résumé returned nothing at all. The cause was a strict seniority filter: the résumé said "mid", and the index used different words. Without the filter the same profile returned 25 matches. Seniority and pay now nudge the ranking instead of ruling jobs out.</p>
+        <h3>Tailored résumés that never arrived</h3>
+        <p>Drafting, critiquing and revising takes longer than Cloudflare allows for work left over after a request, so it was cancelled partway and the résumé stayed "pending". Moving the job to a background queue gave it the time it needs.</p>
+        <h2>Result</h2>
+        <ul>
+          <li>The index reached 169,375 open jobs from a pool of 7,783 companies, with no failed saves and no blocking from any provider on the scan that got it there.</li>
+          <li>The full path worked on the live system: upload a résumé, get 25 matches with reasons, approve one, and receive a tailored résumé.</li>
+          <li>Only part of the index can be searched by meaning so far: 5,617 jobs were embedded in the last recorded pass.</li>
         </ul>
         <h2>Where it stands</h2>
-        <p>Live. The console's backend runs on Cloudflare and its interface on Vercel. Sign-in and tenancy, clients, profiles and campaigns, résumé intake and matching, dashboards and a review queue have all shipped, and the console is being redesigned now.</p>
+        <p>Built between May and July 2026. The scheduled scans ran until 31 August 2026 and are paused, so there is no live demo at the moment. The code for the console is public.</p>
       </div>
 
       <a class="next" href="autopilot.html"><small>Next project</small><span>AI-GP autopilot</span></a>
@@ -70,6 +92,6 @@
     </ul>
   </footer>
 
-  <script src="../main.js?v=20261224" defer></script>
+  <script src="../main.js?v=20261224b" defer></script>
 </body>
 </html>

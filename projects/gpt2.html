@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPT-2 from scratch — Sai Kiran</title>
+  <meta name="description" content="A GPT-2-style language model with 10.8 million parameters, written from first principles in PyTorch and trained on Shakespeare on a single consumer graphics card.">
+  <meta property="og:title" content="GPT-2 from scratch">
+  <meta property="og:description" content="A GPT-2-style language model with 10.8 million parameters, written from first principles in PyTorch and trained on Shakespeare on a single consumer graphics card.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#f8f2ee">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261224">
+</head>
+<body data-page="project">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 6h17v12h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16 8m-7 0h7v7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <a class="home-link" href="../#projects"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Home</a>
+
+  <main id="main">
+    <article class="essay project" id="project">
+      <p class="meta"><span>Project · Built</span><span class="meta__mark">Sai Kiran</span></p>
+      <h1>GPT-2 from scratch</h1>
+      <p class="project__lede">A GPT-2-style language model with 10.8 million parameters, written from first principles in PyTorch and trained on Shakespeare on a single consumer graphics card.</p>
+      <ul class="pills">
+        <li><a class="pill" href="https://github.com/Saikiran-linux/tinygpt-from-scratch">Source<svg><use href="#i-arrow"/></svg></a></li>
+      </ul>
+      <dl class="project__facts">
+        <div><dt>Built with</dt><dd>Python, PyTorch</dd></div>
+        <div><dt>Trained on</dt><dd>Tiny Shakespeare, one GTX 1660 Ti, about 25 minutes</dd></div>
+      </dl>
+      <hr class="essay__rule">
+      <div class="prose">
+        <h2>What it is</h2>
+        <p>A small version of GPT-2, the kind of model behind today's language models, built to understand every part of it. It reads text one character at a time and learns to predict the next one.</p>
+        <p>PyTorch supplies only basic pieces such as linear layers, embeddings and the optimiser. Attention, masking, the cache for fast generation, the tokenizer, sampling and the training schedule are all written by hand.</p>
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>Tokenizers.</strong> One works on the 65 characters in the text. The other is a byte-level BPE tokenizer, the method GPT-2 uses, which learns to merge the most common pairs into longer pieces.</li>
+          <li><strong>Model.</strong> Six transformer blocks with six attention heads each, a width of 384 and a context of 256 characters. The output layer shares its weights with the input embedding.</li>
+          <li><strong>Training.</strong> AdamW with a warm-up and a cosine decay, gradient clipping, dropout, and a checkpoint saved at the best validation loss.</li>
+          <li><strong>Generation.</strong> The prompt is read in one pass, then text is produced one token at a time with temperature, top-k and top-p sampling.</li>
+        </ul>
+        <h2>Problems and how they were solved</h2>
+        <h3>A wrong transformer can still look right</h3>
+        <p>A model that can peek at future characters still trains, and its loss looks better than it should. Reading samples doesn't reveal that. So there are 17 tests for what a correct model must do: changing a future token never changes an earlier prediction, the handwritten attention matches PyTorch's own, and the model can memorise a single batch.</p>
+        <h3>Generating text repeated the same work</h3>
+        <p>Without a cache, every new character means processing the whole text again. A key-value cache keeps the earlier results. The mask then has to handle text that starts partway through a sequence, and the tests check that cached and uncached generation agree to within 0.00001.</p>
+        <h3>The cache ran out of room</h3>
+        <p>The model learns a fixed set of 256 positions, so the cache can't simply slide forward once it is full. When generation reaches the limit, the model re-reads the most recent half of the context and carries on from there.</p>
+        <h3>The usual speed-up made training slower</h3>
+        <p>16-bit precision is meant to be faster. On this card, which has no tensor cores, it was four times slower: 2.1 seconds a step against 0.52. Training now picks the precision to suit the card, and stays at full precision on older ones.</p>
+        <h3>The cache barely helped on the GPU</h3>
+        <p>It made generation 4.1 times faster on the CPU but only 1.15 times faster on the GPU. In a model this small, most of each GPU step is the fixed cost of launching about 220 small operations, so doing less arithmetic saves little.</p>
+        <h2>Result</h2>
+        <ul>
+          <li>Validation loss fell from 4.30 to 1.45 in 2,000 steps. nanoGPT, a well-known reference implementation, reports 1.47 for a model of the same size after 5,000 steps.</li>
+          <li>The starting loss was close to 4.17, the value for guessing evenly among 65 characters, which is what an untrained model should score.</li>
+          <li>The model writes in the shape of a play, with speaker names, line breaks and mostly real words, but the sentences don't hold together.</li>
+        </ul>
+        <p>A sample from the final model:</p>
+        <blockquote class="sample"><p>CLARENCE:<br>Yea, but is the first instruction of the wars<br>Not be abused to turn us and the world;<br>To find him have any with man after garment</p></blockquote>
+        <h2>Where it stands</h2>
+        <p>Finished in December 2026. The code, the tests and the full training log are public.</p>
+      </div>
+
+      <a class="next" href="self-discovering.html"><small>Next project</small><span>Self-discovering agent</span></a>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>Sai Kiran © 2026</p>
+    <ul class="foot__icons">
+      <li><a href="mailto:somasaikiranreddy98@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+      <li><a href="https://github.com/Saikiran-linux" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+      <li><a href="https://x.com/kirrr_reddy" aria-label="X"><svg><use href="#i-x"/></svg></a></li>
+    </ul>
+  </footer>
+
+  <script src="../main.js?v=20261224b" defer></script>
+</body>
+</html>

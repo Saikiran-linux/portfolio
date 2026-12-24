@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261210">
+  <link rel="stylesheet" href="../styles.css?v=20261224">
 </head>
 <body data-page="project">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -37,23 +37,39 @@
         <li><a class="pill" href="https://arxiv.org/abs/2402.03620">Paper<svg><use href="#i-arrow"/></svg></a></li>
       </ul>
       <dl class="project__facts">
-        <div><dt>Built with</dt><dd>Python, LangGraph, LangChain, OpenAI GPT-4 Turbo</dd></div>
+        <div><dt>Built with</dt><dd>Python, LangGraph, LangChain</dd></div>
+        <div><dt>Model</dt><dd>Phi-4, run locally with Ollama</dd></div>
       </dl>
       <hr class="essay__rule">
       <div class="prose">
-        <h2>What it does</h2>
-        <p>An implementation of SELF-DISCOVER, a 2024 paper by Zhou et al. Instead of applying one fixed prompting style, such as chain of thought, to every problem, the model first works out how this kind of task should be reasoned through, and then follows that plan.</p>
+        <h2>What it is</h2>
+        <p>An implementation of SELF-DISCOVER, a 2024 paper by Zhou et al. Most prompting applies one fixed style, such as "think step by step", to every problem. Here the model first works out how this kind of task should be reasoned through, and then follows that plan.</p>
         <h2>How it works</h2>
-        <p>It is a LangGraph graph in two stages.</p>
+        <p>It is a LangGraph graph with four steps, each a separate call to the model.</p>
         <ul>
-          <li>Select: from a list of general reasoning modules, such as breaking a problem into smaller parts or thinking critically, the model picks the ones that fit the task.</li>
-          <li>Adapt: it rewrites those modules to be specific to the task.</li>
-          <li>Implement: it turns them into a step-by-step reasoning structure.</li>
-          <li>Solve: it follows that structure to answer the task itself.</li>
+          <li><strong>Select.</strong> From a list of general reasoning modules, such as breaking a problem into smaller parts or questioning assumptions, the model picks the ones that fit the task.</li>
+          <li><strong>Adapt.</strong> It rewrites those modules to be specific to the task.</li>
+          <li><strong>Structure.</strong> It turns them into a step-by-step plan, without solving anything yet.</li>
+          <li><strong>Solve.</strong> It follows the plan to reach the answer.</li>
         </ul>
-        <p>The paper reports gains over chain-of-thought prompting on most of the reasoning tasks it tested, with 10 to 40 times less inference compute than inference-heavy methods.</p>
+        <h2>Problems and how they were handled</h2>
+        <h3>Four calls for every question</h3>
+        <p>Planning before answering means four model calls instead of one. Phi-4 ran locally through Ollama on two T4 graphics cards, so there was no charge per call, but most steps took between half a minute and a minute. A one-line question took minutes, which only makes sense for problems hard enough to need a plan.</p>
+        <h3>The plan sometimes gave away the answer</h3>
+        <p>The third step is meant to produce a plan and leave the solving for later. On a simple counting question, the plan already contained the final number. On easy tasks the line between planning and solving is thin, and the last step just repeats what the plan said.</p>
+        <h3>A tidy plan with a wrong answer</h3>
+        <p>Asked "Alice has four brothers and she also has a sister. How many sisters does Alice's brother have?", the agent answered one. The answer is two, because Alice is a sister as well.</p>
+        <p>I tried a second version, with four sisters and one brother, and told the model to think carefully and double-check its path. It answered four. The answer is five. The plan even included a step for looking at the family from the brother's side, and the model still left Alice out. This one was not solved.</p>
+        <h2>Result</h2>
+        <p>I ran it on five questions. It got three right:</p>
+        <ul>
+          <li>Naming the shape drawn by a set of SVG path coordinates, a heptagon, from ten options.</li>
+          <li>Two short arithmetic word problems.</li>
+        </ul>
+        <p>It got both versions of the Alice question wrong. Five questions are a demonstration and not a benchmark, and I didn't compare them with plain prompting. The paper itself reports gains over chain-of-thought prompting on 21 of 25 tasks.</p>
+        <p>The Alice questions show the limit: a plan organises the reasoning a model already does, but it didn't surface a fact the model had overlooked, and neither did asking it to double-check.</p>
         <h2>Where it stands</h2>
-        <p>Built in May 2025, as a Python script and a notebook.</p>
+        <p>Built in May 2025. The notebook with every run and its output is public.</p>
       </div>
 
       <a class="next" href="fyj.html"><small>Next project</small><span>fyj</span></a>
@@ -69,6 +85,6 @@
     </ul>
   </footer>
 
-  <script src="../main.js?v=20261224" defer></script>
+  <script src="../main.js?v=20261224b" defer></script>
 </body>
 </html>
