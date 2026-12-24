@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261224e">
+  <link rel="stylesheet" href="../styles.css?v=20261224f">
 </head>
 <body data-page="project">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -28,7 +28,7 @@
   <a class="home-link" href="../#projects"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Home</a>
 
   <main id="main">
-    <article class="essay project" id="project">
+    <article class="essay project project--staged" id="project">
       <p class="meta"><span>Project · In progress</span><span class="meta__mark">Sai Kiran</span></p>
       <h1>Interaction model</h1>
       <p class="project__lede">An interaction model is an AI that listens, watches and talks at the same time, deciding moment by moment whether to speak instead of waiting for its turn.</p>
@@ -36,6 +36,19 @@
         <div><dt>Built with</dt><dd>Python, PyTorch, PyAV, Hugging Face Transformers</dd></div>
         <div><dt>Runs on</dt><dd>Kaggle's free tier, two T4 graphics cards</dd></div>
       </dl>
+      <aside class="stages" aria-labelledby="stages-title">
+        <div class="stages__in">
+          <h2 id="stages-title">Stages</h2>
+          <ol>
+            <li class="stage stage--done"><span class="stage__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m6.5 12.5 3.8 3.8 7.2-8"/></svg></span><span class="stage__name">Data preparation</span><small>Done</small></li>
+            <li class="stage stage--done"><span class="stage__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m6.5 12.5 3.8 3.8 7.2-8"/></svg></span><span class="stage__name">Vocoder training</span><small>Done</small></li>
+            <li class="stage stage--done"><span class="stage__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m6.5 12.5 3.8 3.8 7.2-8"/></svg></span><span class="stage__name">Architecture design</span><small>Done</small></li>
+            <li class="stage stage--now" aria-current="step"><span class="stage__mark"></span><span class="stage__name">Small test runs</span><small>In progress</small></li>
+            <li class="stage stage--next"><span class="stage__mark"></span><span class="stage__name">Expand the dataset</span><small>Not yet</small></li>
+            <li class="stage stage--next"><span class="stage__mark"></span><span class="stage__name">Full v0 model</span><small>Not yet</small></li>
+          </ol>
+        </div>
+      </aside>
       <hr class="essay__rule">
       <div class="prose">
         <h2>What it is</h2>
@@ -83,7 +96,7 @@
           <li><strong>It doesn't speak real words yet.</strong> In the first listening test its speech came out as fragments, and a recogniser heard mostly "you", "okay" and "yes".</li>
         </ul>
         <h2>Where it stands</h2>
-        <p>In progress, December 2026. Next is more training for the small model, and then the full version with about 270 million parameters, which already fits on the same free graphics cards. Using tools and handing hard questions to a larger model come after that.</p>
+        <p>In progress, December 2026. Next is more training for the small model, then a larger dataset, and then the full version with about 270 million parameters, which already fits on the same free graphics cards. Using tools and handing hard questions to a larger model come after that.</p>
         <p>The recordings are from Meta's Seamless Interaction dataset, licensed for non-commercial use, so this is a research project. The code and the processed data are private for now.</p>
       </div>
 

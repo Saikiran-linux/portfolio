@@ -347,6 +347,9 @@ svg { flex: none; }
 }
 .home-link svg { width: 1rem; height: 1rem; transform: scaleX(-1); }
 .home-link:hover { color: var(--ink); }
+/* It only follows the reader where the margin has room for it. */
+@media (max-width: 70rem) { .home-link { position: absolute; } }
+@media (max-width: 89rem) { body:has(.project--staged) .home-link { position: absolute; } }
 
 .essay { width: min(56.25rem, 100% - 2 * var(--gut)); margin: 0 auto; padding: 5.5rem 0 var(--sec); }
 .art { margin: 0; }
@@ -392,6 +395,26 @@ img[src*="art-context-renoir"] { object-position: 50% 72%; }
 .project__lede { margin-top: 1.75rem; font-size: 1.5rem; line-height: 1.45; }
 .project .pills { margin-top: 2rem; }
 
+/* Stage tracker: stays in view on the right; on narrower screens it sits in the page. */
+.project--staged { position: relative; width: min(75rem, 100% - 2 * var(--gut)); padding-right: 18.5rem; }
+.stages { position: absolute; top: 5.5rem; right: 0; bottom: var(--sec); width: 14.5rem; }
+.stages__in { position: sticky; top: 3rem; padding-left: 2rem; border-left: 1px solid var(--line); }
+.stages h2 { font-size: .875rem; color: var(--faint); }
+.stages ol { margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.stage { position: relative; display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); column-gap: .8rem; padding-bottom: 1.25rem; line-height: 1.35; }
+.stage:last-child { padding-bottom: 0; }
+.stage:not(:last-child)::before { content: ""; position: absolute; top: 1.6rem; bottom: .2rem; left: .65rem; width: 1px; background: var(--line-strong); }
+.stage__mark { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border: 1.5px solid var(--line-strong); border-radius: 50%; }
+.stage__mark svg { width: 1.05rem; height: 1.05rem; }
+.stage__name { font-size: 1.0625rem; }
+.stage small { grid-column: 2; font-size: .875rem; color: var(--faint); }
+.stage--done .stage__mark { border-color: var(--accent); background: var(--accent); color: #fff; }
+.stage--now .stage__mark { border-color: var(--accent); }
+.stage--now .stage__mark::after { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); }
+.stage--now .stage__name { font-weight: 500; }
+.stage--now small { color: var(--accent); }
+.stage--next .stage__name { color: var(--faint); }
+
 .project__facts {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem 2.5rem;
@@ -423,6 +446,16 @@ img[src*="art-context-renoir"] { object-position: 50% 72%; }
 
 /* ---------- Narrower screens ---------- */
 
+@media (max-width: 75rem) {
+  .project--staged { padding-right: 15.25rem; }
+  .stages { width: 13.25rem; }
+  .stages__in { padding-left: 1.5rem; }
+}
+@media (max-width: 54rem) {
+  .project--staged { width: min(56.25rem, 100% - 2 * var(--gut)); padding-right: 0; }
+  .stages { position: static; width: auto; margin-top: 2rem; }
+  .stages__in { position: static; padding-left: 0; border-left: 0; }
+}
 @media (max-width: 56rem) {
   .post { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; }
 }
