@@ -14,8 +14,7 @@
     fyj: "projects/fyj.html",
     autopilot: "projects/autopilot.html",
     "self-discovering": "projects/self-discovering.html",
-    environments: "projects/environments.html",
-    "company-brain": "projects/company-brain.html",
+    environments: "questions/beyond-screens.html",
   };
 
   function legacy() {

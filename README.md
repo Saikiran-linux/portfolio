@@ -11,7 +11,7 @@ One long page with a sticky list of sections on the left (shown on wide screens)
 - **Writing**: the essays, each with a painting. Each essay has its own page in `essays/`.
 - **Questions**: *How do you build AI for humans?* set as a highlight, then the numbered questions
   inside it. Each question has its own page in `questions/` that explains it in detail.
-- **Projects**: built work and work coming next, as cards. Each card opens the project's own page in `projects/`.
+- **Projects**: built work only, as cards. Ideas not built yet belong in the essays and questions. Each card opens the project's own page in `projects/`.
 - **Bio**: the background, the learning path and the toolkit.
 - **Contact**: email, GitHub and X.
 
@@ -19,7 +19,7 @@ The design is a warm paper page (`#f8f2ee`), black ink and one terracotta accent
 Headings are set in Instrument Serif, everything else in Hanken Grotesk.
 
 Links from the old tabbed layout still work: `#essays/<id>` and `#projects/<id>` open the matching
-essay or project page.
+essay or project page (`#projects/environments` opens the beyond-screens question).
 
 ## Files
 
@@ -27,8 +27,7 @@ essay or project page.
 - `essays/future.html`, `essays/context.html`: one page per essay.
 - `questions/<id>.html`: one page per question (llms-enough, beyond-llms, context-loading,
   beyond-screens).
-- `projects/<id>.html`: one page per project (fyj, autopilot, self-discovering, environments,
-  company-brain).
+- `projects/<id>.html`: one page per project (fyj, autopilot, self-discovering).
 - `images/`: the portrait, and a painting for each essay and question (`art-<id>.webp`, plus a
   `-thumb` for the lists). The paintings are public-domain works found on Unsplash, credited under
   each one on its page.
