@@ -11,7 +11,7 @@ One long page with a sticky list of sections on the left (shown on wide screens)
 - **Writing**: the essays, each with a painting. Each essay has its own page in `essays/`.
 - **Questions**: *How do you build AI for humans?* set as a highlight, then the numbered questions
   inside it. Each question has its own page in `questions/` that explains it in detail.
-- **Projects**: built work only, as cards. Ideas not built yet belong in the essays and questions. Each card opens the project's own page in `projects/`.
+- **Projects**: built work and work under way, as cards. Ideas not started yet belong in the essays and questions. Each card opens the project's own page in `projects/`.
 - **Bio**: the background, the learning path and the toolkit.
 - **Contact**: email, GitHub and X.
 
@@ -27,7 +27,8 @@ essay or project page (`#projects/environments` opens the beyond-screens questio
 - `essays/future.html`, `essays/context.html`: one page per essay.
 - `questions/<id>.html`: one page per question (llms-enough, beyond-llms, context-loading,
   beyond-screens).
-- `projects/<id>.html`: one page per project (fyj, autopilot, gpt2, self-discovering).
+- `projects/<id>.html`: one page per project (interaction-model, gpt2,
+  self-discovering, autopilot, fyj).
 - `images/`: the portrait, and a painting for each essay and question (`art-<id>.webp`, plus a
   `-thumb` for the lists). The paintings are public-domain works found on Unsplash, credited under
   each one on its page.

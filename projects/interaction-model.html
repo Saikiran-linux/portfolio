@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interaction model — Sai Kiran</title>
+  <meta name="description" content="An interaction model is an AI that listens, watches and talks at the same time, deciding moment by moment whether to speak instead of waiting for its turn.">
+  <meta property="og:title" content="Interaction model">
+  <meta property="og:description" content="An interaction model is an AI that listens, watches and talks at the same time, deciding moment by moment whether to speak instead of waiting for its turn.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#f8f2ee">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261224e">
+</head>
+<body data-page="project">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 6h17v12h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16 8m-7 0h7v7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <a class="home-link" href="../#projects"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Home</a>
+
+  <main id="main">
+    <article class="essay project" id="project">
+      <p class="meta"><span>Project · In progress</span><span class="meta__mark">Sai Kiran</span></p>
+      <h1>Interaction model</h1>
+      <p class="project__lede">An interaction model is an AI that listens, watches and talks at the same time, deciding moment by moment whether to speak instead of waiting for its turn.</p>
+      <dl class="project__facts">
+        <div><dt>Built with</dt><dd>Python, PyTorch, PyAV, Hugging Face Transformers</dd></div>
+        <div><dt>Runs on</dt><dd>Kaggle's free tier, two T4 graphics cards</dd></div>
+      </dl>
+      <hr class="essay__rule">
+      <div class="prose">
+        <h2>What it is</h2>
+        <p>Most voice assistants take turns: they wait for you to stop, write down what you said, think, and then speak. They can't talk while they listen, say "mm-hm", or notice something on camera unless you ask.</p>
+        <p>An interaction model works differently. It takes in sound and video continuously, and several times a second it decides whether to speak. Thinking Machines Lab described the idea in 2026, and this project builds a small version of it on free Kaggle hardware.</p>
+        <p>A model like that can't learn from ordinary transcripts, because the timing is what it has to learn. So the first and largest part of the work was the dataset: taking Meta's Seamless Interaction recordings, where each person has their own camera and microphone, and cutting them into 200-millisecond micro-turns.</p>
+        <h2>What one micro-turn holds</h2>
+        <p>Time is cut into five slices a second. Each slice puts what came in next to what went out:</p>
+        <ul>
+          <li><strong>What the model hears.</strong> The other person's audio, as two tokens.</li>
+          <li><strong>What it sees.</strong> A picture from the other person's camera, once a second.</li>
+          <li><strong>What it decides.</strong> Speak or stay silent. This is the main thing it learns.</li>
+          <li><strong>What it says.</strong> If it speaks, two audio tokens of its own and the words it just finished.</li>
+        </ul>
+        <p>Slices follow each other in one long sequence, so the model always knows what it has already said. Extra labels mark moments such as taking a turn, overlapping, yielding or a short "yeah", and are used for weighting and evaluation.</p>
+        <h2>How the dataset is built</h2>
+        <ul>
+          <li><strong>Line up.</strong> Both recordings are decoded onto one timeline using their real timestamps.</li>
+          <li><strong>Find who is talking.</strong> Speech is detected on each microphone, and kept only on the one where it is loudest.</li>
+          <li><strong>Add the words.</strong> Word timings come from the dataset's own transcripts.</li>
+          <li><strong>Turn it into tokens.</strong> Audio and pictures go through the same processors Thinking Machines Lab released with its Inkling models.</li>
+          <li><strong>Use both sides.</strong> Either person can play the model, so every conversation gives two training views.</li>
+          <li><strong>Filter.</strong> A conversation is kept only if both people really speak in it, with at most three from any one recording session, so the set covers many speakers.</li>
+        </ul>
+        <h2>Problems and how they were solved</h2>
+        <h3>Each microphone could hear the other person</h3>
+        <p>In the first sample the "model" seemed to be speaking 76% of the time. Its microphone was picking up the other person, about 15 decibels quieter. Keeping each stretch of speech only on the microphone where it is loudest fixed that, and just over half of the slices came out silent.</p>
+        <h3>The model was watching itself</h3>
+        <p>The first sample showed both people side by side. An assistant sees the person it is talking to and not its own face, so the input is now only the other person's camera.</p>
+        <h3>The two recordings didn't share a clock</h3>
+        <p>The first version assumed that sound and video both start at zero and that frames arrive evenly. Real recordings start at different moments and change frame rate. Decoding was rewritten around timestamps and tested with made-up clips: a sound delayed by 0.5 seconds landed at 0.49.</p>
+        <h3>A hundred hours of video wouldn't fit</h3>
+        <p>The raw video needed about 110 GB, more than was free. The build now downloads one conversation, processes it and deletes the video before the next. It ran as 11 separate Kaggle jobs, each capped at 11 hours, on slices of the data chosen not to overlap. No conversation ended up in the set twice.</p>
+        <h3>The audio tokens were too coarse to speak with</h3>
+        <p>Ten audio tokens a second is enough for listening, but a vocoder, the part that turns numbers back into sound, needs far more detail. Before rebuilding anything, I trained two vocoders on the same data to check. From the coarse tokens, a speech recogniser got 63.8% of the words wrong. From fine 10-millisecond audio frames it got 13.7% wrong. So a second pass added fine audio to all 1,806 conversations, with no errors.</p>
+        <h3>Silence broke the training</h3>
+        <p>The first run of that vocoder test collapsed partway through and produced no sound at all. The cause was digital silence: one step of the loss has no valid gradient when the signal is exactly zero. The formula was fixed, and training now skips a bad step instead of being ruined by it.</p>
+        <h3>One short row ended a whole run</h3>
+        <p>The first training run on real data crashed after an hour, because one conversation's audio was a single row shorter than its video. Short audio is now padded with silence, and a window that still fails is skipped and counted.</p>
+        <h2>Result</h2>
+        <ul>
+          <li><strong>The dataset is finished.</strong> 1,806 conversations and 105.8 hours: 102.6 for training and 3.2 held out for checking. It comes to about 38 GB, including the fine audio.</li>
+          <li><strong>The voice works.</strong> A vocoder trained from scratch, able to stream with 20 milliseconds of look-ahead, reaches a 10.3% word error rate on speakers it never heard.</li>
+          <li><strong>A small model is learning from it.</strong> A test model with about 62 million parameters has trained for around four and a half hours, less than one pass over the data. Its loss on held-out conversations fell at every check, from 4.07 to 3.09.</li>
+          <li><strong>It doesn't speak real words yet.</strong> In the first listening test its speech came out as fragments, and a recogniser heard mostly "you", "okay" and "yes".</li>
+        </ul>
+        <h2>Where it stands</h2>
+        <p>In progress, December 2026. Next is more training for the small model, and then the full version with about 270 million parameters, which already fits on the same free graphics cards. Using tools and handing hard questions to a larger model come after that.</p>
+        <p>The recordings are from Meta's Seamless Interaction dataset, licensed for non-commercial use, so this is a research project. The code and the processed data are private for now.</p>
+      </div>
+
+      <a class="next" href="gpt2.html"><small>Next project</small><span>GPT-2 from scratch</span></a>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>Sai Kiran © 2026</p>
+    <ul class="foot__icons">
+      <li><a href="mailto:somasaikiranreddy98@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+      <li><a href="https://github.com/Saikiran-linux" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+      <li><a href="https://x.com/kirrr_reddy" aria-label="X"><svg><use href="#i-x"/></svg></a></li>
+    </ul>
+  </footer>
+
+  <script src="../main.js?v=20261224d" defer></script>
+</body>
+</html>

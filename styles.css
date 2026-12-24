@@ -269,6 +269,11 @@ svg { flex: none; }
 }
 .card:hover .card__go { color: var(--accent); transform: translateX(3px); }
 .card p { margin-top: .75rem; font-size: 1.125rem; line-height: 1.5; }
+/* The newest project leads: full width, larger type. */
+.card--lead { grid-column: 1 / -1; padding: 2rem 1.75rem 2.1rem; }
+.card--lead h3 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.card--lead p { max-width: 44rem; text-wrap: balance; margin-top: 1rem; font-size: 1.375rem; line-height: 1.45; }
+.card--lead .card__go { top: 2.2rem; right: 1.75rem; width: 1.4rem; height: 1.4rem; }
 
 .tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: 1.25rem; }
 .tags a {
@@ -438,6 +443,9 @@ img[src*="art-context-renoir"] { object-position: 50% 72%; }
   .post h3 { font-size: 1.5rem; }
 
   .facts, .cards { grid-template-columns: minmax(0, 1fr); }
+  .card--lead { padding: 1.4rem 1rem; }
+  .card--lead p { font-size: 1.2rem; }
+  .card--lead .card__go { top: 1.6rem; right: 1rem; }
   .facts { gap: 2.5rem; }
 
   .big-ask { padding-left: 1.25rem; }
